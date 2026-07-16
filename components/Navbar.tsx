@@ -8,8 +8,9 @@ import CurrencyToggle from "./CurrencyToggle";
 
 const LINKS = [
   { label: "The Map", href: "/#map" },
-  { label: "Journey", href: "/#journey" },
   { label: "Portfolio", href: "/#portfolio" },
+  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/team" },
   { label: "Invest", href: "/#nri" },
 ];
 

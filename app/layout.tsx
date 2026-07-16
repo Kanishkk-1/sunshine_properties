@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
+import Providers from "@/components/Providers";
 
 const serif = Playfair_Display({
   subsets: ["latin"],
@@ -52,7 +53,7 @@ export default function RootLayout({
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body className="grain font-sans antialiased">
         <CustomCursor />
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

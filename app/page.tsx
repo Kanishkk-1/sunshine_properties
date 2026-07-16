@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { CurrencyProvider } from "@/components/CurrencyProvider";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TenantMarquee from "@/components/TenantMarquee";
@@ -9,6 +8,8 @@ import MapSection from "@/components/MapSection";
 import CinematicJourney from "@/components/CinematicJourney";
 import ResidencesSection from "@/components/ResidencesSection";
 import InvestmentHighlights from "@/components/InvestmentHighlights";
+import TrackRecord from "@/components/TrackRecord";
+import Testimonials from "@/components/Testimonials";
 import NRISection from "@/components/NRISection";
 import Footer from "@/components/Footer";
 
@@ -26,7 +27,7 @@ export default function Home() {
   }, []);
 
   return (
-    <CurrencyProvider>
+    <>
       <Navbar />
       <main>
         <Hero />
@@ -35,9 +36,11 @@ export default function Home() {
         <CinematicJourney />
         <ResidencesSection activeZone={activeZone} onZoneChange={setActiveZone} />
         <InvestmentHighlights />
+        <TrackRecord />
+        <Testimonials />
         <NRISection />
       </main>
       <Footer />
-    </CurrencyProvider>
+    </>
   );
 }

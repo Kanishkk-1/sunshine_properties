@@ -37,6 +37,12 @@ export default function Footer() {
                 <Link href="/#portfolio" className="text-ivory/60 hover:text-ivory">
                   Portfolio
                 </Link>
+                <Link href="/insights" className="text-ivory/60 hover:text-ivory">
+                  Insights
+                </Link>
+                <Link href="/team" className="text-ivory/60 hover:text-ivory">
+                  About & team
+                </Link>
                 <Link href="/#nri" className="text-ivory/60 hover:text-ivory">
                   Invest from abroad
                 </Link>

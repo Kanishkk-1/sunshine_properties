@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import TiltCard from "./TiltCard";
 import Price from "./Price";
+import SaveButton from "./SaveButton";
 import type { Property } from "@/lib/properties";
 
 interface Props {
@@ -63,6 +64,7 @@ export default function PropertyCard({ property, featured = false }: Props) {
                 </span>
               </div>
               <div className="flex flex-col items-end gap-1.5">
+                <SaveButton id={property.id} />
                 <span className="flex items-center gap-1 rounded-full bg-charcoal-950/60 px-2.5 py-1 text-[11px] font-semibold text-ivory/85 backdrop-blur-sm">
                   <span className="text-gold-300">Grade</span> {property.grade}
                 </span>

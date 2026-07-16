@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CurrencyProvider } from "./CurrencyProvider";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ImmersiveGallery from "./ImmersiveGallery";
@@ -11,6 +10,7 @@ import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
 import Counter from "./Counter";
 import YieldCalculator from "./YieldCalculator";
+import SaveButton from "./SaveButton";
 import type { Property } from "@/lib/properties";
 
 const WHATSAPP = "https://wa.me/912012345678";
@@ -30,7 +30,7 @@ export default function PropertyDetail({ property }: { property: Property }) {
   ];
 
   return (
-    <CurrencyProvider>
+    <>
       <Navbar />
       <main className="pt-20">
         {/* Breadcrumb */}
@@ -234,6 +234,14 @@ export default function PropertyDetail({ property }: { property: Property }) {
                     >
                       Book a site visit
                     </Link>
+                    <SaveButton id={property.id} variant="full" className="w-full" />
+                    <a
+                      href={`/spaces/${property.id}/brochure`}
+                      data-cursor="link"
+                      className="w-full rounded-full border border-gold-400/30 px-6 py-3 text-center text-sm font-medium text-gold-200 transition-colors hover:bg-gold-400/10"
+                    >
+                      Download brochure (PDF)
+                    </a>
                   </div>
 
                   <p className="mt-5 text-center text-xs text-ivory/40">
@@ -262,7 +270,7 @@ export default function PropertyDetail({ property }: { property: Property }) {
         </div>
       </main>
       <Footer />
-    </CurrencyProvider>
+    </>
   );
 }
 
