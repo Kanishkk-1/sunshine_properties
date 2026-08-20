@@ -15,7 +15,7 @@ export default function NotFound() {
         href="/"
         className="mt-8 rounded-full bg-gold-sheen px-8 py-3.5 text-sm font-semibold text-charcoal-950"
       >
-        Back to Sunshine
+        Back to Sunshine Properties
       </Link>
     </main>
   );

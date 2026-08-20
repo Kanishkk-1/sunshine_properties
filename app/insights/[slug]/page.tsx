@@ -18,11 +18,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const a = getInsight(slug);
-  if (!a) return { title: "Insight not found | Sunshine Commercial" };
+  if (!a) return { title: "Insight not found" };
   return {
-    title: `${a.title} | Sunshine Commercial`,
+    title: a.title,
     description: a.excerpt,
+    keywords: [a.category, "Pune real estate", "Sunshine Properties", "NRI"],
     openGraph: { title: a.title, description: a.excerpt, images: [a.image] },
+    alternates: { canonical: `/insights/${a.slug}` },
   };
 }
 
@@ -44,6 +46,26 @@ export default async function InsightArticle({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: a.title,
+            description: a.excerpt,
+            image: [a.image],
+            datePublished: a.date,
+            author: { "@type": "Organization", name: "Sunshine Properties" },
+            publisher: {
+              "@type": "Organization",
+              name: "Sunshine Properties",
+              address: "Kalyani Nagar, Pune",
+            },
+            mainEntityOfPage: `https://www.sprcaltys.com/insights/${a.slug}`,
+          }),
+        }}
+      />
       <Navbar />
       <main className="pt-28">
         <article className="mx-auto max-w-3xl px-6">
@@ -53,10 +75,10 @@ export default async function InsightArticle({
           <div className="mt-6 flex items-center gap-3 text-xs uppercase tracking-wide text-gold-300">
             {a.category} · {a.readMins} min read · {dateLabel}
           </div>
-          <h1 className="mt-4 font-serif text-4xl leading-tight text-ivory sm:text-5xl">
+          <h1 className="mt-4 font-serif text-4xl font-bold leading-tight text-ivory sm:text-5xl">
             {a.title}
           </h1>
-          <p className="mt-4 text-lg text-ivory/60">{a.excerpt}</p>
+          <p className="mt-4 text-xl text-ivory/70">{a.excerpt}</p>
 
           <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl">
             <Image
@@ -71,27 +93,34 @@ export default async function InsightArticle({
 
           <div className="prose-invert mt-10 space-y-6">
             {a.body.map((p, i) => (
-              <p key={i} className="text-lg leading-relaxed text-ivory/80">
+              <p key={i} className="text-lg leading-relaxed text-ivory/85 sm:text-xl">
                 {p}
               </p>
             ))}
           </div>
 
-          {/* CTA */}
           <div className="my-14 rounded-3xl glass-strong p-8 text-center">
-            <h2 className="font-serif text-2xl text-ivory">
-              Ready to explore the portfolio?
+            <h2 className="font-serif text-2xl font-bold text-ivory">
+              Need clear insights on a Pune property?
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-ivory/55">
-              See live Grade A offices, retail and warehousing across East Pune,
-              with yields and prices in your currency.
+            <p className="mx-auto mt-2 max-w-md text-base text-ivory/60">
+              Browse commercial buildings or WhatsApp Sanjay for residential
+              rent/sale and NRI advisory across Pune.
             </p>
-            <Link
-              href="/#portfolio"
-              className="mt-5 inline-block rounded-full bg-gold-sheen px-7 py-3 text-sm font-semibold text-charcoal-950"
-            >
-              View spaces
-            </Link>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/properties"
+                className="inline-block rounded-full bg-gold-sheen px-7 py-3 text-sm font-bold text-charcoal-950"
+              >
+                View properties
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-block rounded-full border border-gold-400/30 px-7 py-3 text-sm font-bold text-ivory"
+              >
+                Contact us
+              </Link>
+            </div>
           </div>
         </article>
 

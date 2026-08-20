@@ -12,11 +12,13 @@ import Counter from "./Counter";
 import YieldCalculator from "./YieldCalculator";
 import SaveButton from "./SaveButton";
 import type { Property } from "@/lib/properties";
-
-const WHATSAPP = "https://wa.me/912012345678";
+import { buildingWhatsAppMessage, whatsappHref } from "@/lib/contact";
 
 export default function PropertyDetail({ property }: { property: Property }) {
   const isLease = property.deal === "lease";
+  const wa = whatsappHref(
+    buildingWhatsAppMessage(property.title, property.zoneName)
+  );
   const specs = [
     { label: "Chargeable area", value: `${property.areaSqft.toLocaleString("en-IN")} sqft` },
     { label: "Carpet area", value: `${property.carpetSqft.toLocaleString("en-IN")} sqft` },
@@ -221,18 +223,18 @@ export default function PropertyDetail({ property }: { property: Property }) {
                   <div className="mt-7 flex flex-col gap-3">
                     <Magnetic
                       as="a"
-                      href={WHATSAPP}
+                      href={wa}
                       cursor="link"
-                      className="w-full rounded-full bg-gold-sheen px-6 py-3.5 text-center text-sm font-semibold text-charcoal-950"
+                      className="w-full rounded-full bg-[#25D366] px-6 py-3.5 text-center text-sm font-bold text-white"
                     >
-                      Enquire on WhatsApp
+                      WhatsApp for clear insights
                     </Magnetic>
                     <Link
-                      href="/#nri"
+                      href="/contact"
                       data-cursor="link"
-                      className="w-full rounded-full border border-ivory/20 px-6 py-3.5 text-center text-sm font-semibold text-ivory transition-colors hover:bg-ivory/5"
+                      className="w-full rounded-full border border-ivory/20 px-6 py-3.5 text-center text-sm font-bold text-ivory transition-colors hover:bg-ivory/5"
                     >
-                      Book a site visit
+                      Contact us
                     </Link>
                     <SaveButton id={property.id} variant="full" className="w-full" />
                     <a
@@ -245,7 +247,7 @@ export default function PropertyDetail({ property }: { property: Property }) {
                   </div>
 
                   <p className="mt-5 text-center text-xs text-ivory/40">
-                    NRI-friendly | Title verified | RERA registered
+                    Pricing & photos confirmed personally — ask for clear insights
                   </p>
                 </div>
 

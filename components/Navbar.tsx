@@ -8,10 +8,10 @@ import CurrencyToggle from "./CurrencyToggle";
 
 const LINKS = [
   { label: "The Map", href: "/#map" },
-  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Properties", href: "/properties" },
   { label: "Insights", href: "/insights" },
   { label: "About", href: "/team" },
-  { label: "Invest", href: "/#nri" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -54,7 +54,7 @@ export default function Navbar() {
               Sunshine
             </span>
             <span className="text-[10px] uppercase tracking-widest2 text-gold-300/80">
-              Commercial
+              Properties
             </span>
           </span>
         </Link>
@@ -78,9 +78,9 @@ export default function Navbar() {
           <CurrencyToggle compact />
           <Magnetic
             as="a"
-            href="/#nri"
+            href="/contact"
             cursor="link"
-            className="rounded-full bg-gold-sheen px-5 py-2.5 text-sm font-semibold text-charcoal-950 shadow-lg shadow-gold-500/20"
+            className="rounded-full bg-gold-sheen px-5 py-2.5 text-sm font-bold text-charcoal-950 shadow-lg shadow-gold-500/20"
           >
             Talk to us
           </Magnetic>

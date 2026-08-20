@@ -1,40 +1,74 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import Providers from "@/components/Providers";
+import JsonLd from "@/components/JsonLd";
 
-const serif = Playfair_Display({
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const sans = Inter({
+const sans = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sprcaltys.com";
+
 export const metadata: Metadata = {
-  title: "Sunshine Commercial | East Pune Offices, Retail & Warehousing",
+  metadataBase: new URL(SITE),
+  title: {
+    default:
+      "Sunshine Properties Pune | NRI · Commercial Offices · Residential",
+    template: "%s | Sunshine Properties Pune",
+  },
   description:
-    "A cinematic, investor-first way to lease or buy premium commercial spaces across East Pune: Grade A offices, high-street retail, mall units and warehousing in Kharadi, Viman Nagar, Hadapsar and beyond.",
+    "Sunshine Properties specialises in NRI clients across Pune, corporate office leasing & sales all over Pune, and residential rent & sale citywide. 18 years · Kalyani Nagar.",
   keywords: [
-    "East Pune commercial property",
-    "office space for lease Kharadi",
-    "retail shops Viman Nagar",
-    "warehouse Wagholi",
-    "NRI commercial investment Pune",
+    "Sunshine Properties Pune",
+    "NRI property consultant Pune",
+    "NRI real estate Pune",
+    "corporate office lease Pune",
+    "commercial property sale Pune",
+    "office for rent Kharadi",
+    "Magarpatta commercial",
+    "residential rent Pune",
+    "flat for sale Pune",
+    "Kalyani Nagar property consultant",
+    "Viman Nagar office",
+    "Koregaon Park commercial",
   ],
+  authors: [{ name: "Sunshine Properties" }],
+  creator: "Sunshine Properties",
   openGraph: {
-    title: "Sunshine Commercial | East Pune Offices, Retail & Warehousing",
-    description:
-      "Lease or own income-producing commercial spaces across East Pune, with a cinematic, investor-first experience built for NRIs.",
     type: "website",
+    locale: "en_IN",
+    url: SITE,
+    siteName: "Sunshine Properties",
+    title: "Sunshine Properties Pune | NRI · Commercial · Residential",
+    description:
+      "NRI specialists. Corporate offices (leasing & sales) and residential rent/sale — all over Pune.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sunshine Properties Pune",
+    description:
+      "NRI · Corporate commercial leasing & sales · Residential rent/sale — all over Pune.",
+  },
+  alternates: {
+    canonical: SITE,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
   },
 };
 
@@ -52,6 +86,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body className="grain font-sans antialiased">
+        <JsonLd />
         <CustomCursor />
         <Providers>{children}</Providers>
       </body>

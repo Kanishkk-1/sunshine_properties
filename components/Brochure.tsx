@@ -45,15 +45,15 @@ export default function Brochure({ property }: { property: Property }) {
               S
             </span>
             <div className="leading-tight">
-              <div className="font-serif text-xl font-semibold">Sunshine Commercial</div>
+              <div className="font-serif text-xl font-semibold">Sunshine Properties</div>
               <div className="text-[10px] uppercase tracking-[0.28em] text-gold-600">
                 East Pune
               </div>
             </div>
           </div>
           <div className="text-right text-xs text-charcoal-600">
-            <div>care@sunshineproperties.in</div>
-            <div>+91 20 1234 5678</div>
+            <div>+91 98232 43444</div>
+            <div>Kalyani Nagar, Pune</div>
           </div>
         </header>
 
@@ -163,7 +163,7 @@ export default function Brochure({ property }: { property: Property }) {
         {/* Footer */}
         <footer className="flex items-center justify-between border-t-2 border-gold-400 px-10 py-4 text-xs text-charcoal-500">
           <span>NRI-friendly · Title verified · RERA registered</span>
-          <span>sunshineproperties.in</span>
+          <span>wa.me/919823243444</span>
         </footer>
       </article>
 

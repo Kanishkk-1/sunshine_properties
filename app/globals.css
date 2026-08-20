@@ -19,10 +19,18 @@ html {
 body {
   background-color: var(--charcoal);
   color: #e8e6e1;
+  font-size: 17px;
+  line-height: 1.65;
   font-feature-settings: "liga" 1, "kern" 1;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+  }
 }
 
 /* Hide native cursor only on devices that support a fine pointer (desktop) */

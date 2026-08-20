@@ -7,9 +7,22 @@ import Reveal from "@/components/Reveal";
 import { INSIGHTS } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Insights & Market Reports | Sunshine Commercial",
+  title: "Insights, Market Reports & NRI Guides",
   description:
-    "East Pune commercial market reports, NRI investment playbooks and occupier insights from the Sunshine Commercial team.",
+    "35+ articles on Pune real estate: NRI investing, corporate office leasing, residential rent & sale, RERA, Magarpatta, Kharadi and more — from Sunshine Properties.",
+  keywords: [
+    "Pune real estate news",
+    "NRI property guide India",
+    "commercial leasing Pune",
+    "residential rent Pune",
+    "RERA Maharashtra",
+    "Kharadi office market",
+  ],
+  openGraph: {
+    title: "Insights | Sunshine Properties Pune",
+    description:
+      "Research briefs and guides for NRI buyers, corporate occupiers and residential clients across Pune.",
+  },
 };
 
 export default function InsightsPage() {
@@ -24,12 +37,13 @@ export default function InsightsPage() {
             <span className="text-xs uppercase tracking-widest2 text-gold-300">
               Insights
             </span>
-            <h1 className="mt-3 font-serif text-4xl text-ivory sm:text-5xl">
-              Market reports & the NRI playbook
+            <h1 className="mt-3 font-serif text-4xl font-bold text-ivory sm:text-5xl">
+              Market reports, NRI playbooks &amp; research
             </h1>
-            <p className="mt-3 max-w-xl text-ivory/55">
-              Data-led views on East Pune commercial real estate, and practical
-              guidance for buying and leasing from anywhere in the world.
+            <p className="mt-3 max-w-2xl text-lg text-ivory/65">
+              Guides for NRI clients, corporate office leasing &amp; sales, and
+              residential rent/sale across Pune — written to help you decide
+              with clear insights.
             </p>
           </div>
 

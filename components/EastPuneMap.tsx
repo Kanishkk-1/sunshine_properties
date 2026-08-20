@@ -2,19 +2,14 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import Image from "next/image";
-import { ZONES, type Zone } from "@/lib/zones";
-import { getProperty } from "@/lib/properties";
-import Price from "./Price";
+import { ZONES, getZoneCount, getZonePeekName, type Zone } from "@/lib/zones";
 
 interface Props {
   onZoneSelect?: (zoneId: string) => void;
 }
 
 /**
- * The signature: a stylised, interactive map of East Pune. Hovering a zone
- * lights it up and reveals a live glass card (listing count, avg price, a peek
- * property). Clicking "flies" into that area's residences.
+ * Interactive map of Sunshine's working commercial corridors.
  */
 export default function EastPuneMap({ onZoneSelect }: Props) {
   const [hovered, setHovered] = useState<Zone | null>(null);
@@ -28,7 +23,8 @@ export default function EastPuneMap({ onZoneSelect }: Props) {
     setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
-  const peek = hovered ? getProperty(hovered.peekPropertyId) : null;
+  const count = hovered ? getZoneCount(hovered.id) : 0;
+  const peekName = hovered ? getZonePeekName(hovered.id) : undefined;
 
   return (
     <div
@@ -61,9 +57,8 @@ export default function EastPuneMap({ onZoneSelect }: Props) {
           </filter>
         </defs>
 
-        {/* faint connective river line for context */}
         <path
-          d="M120,150 C 300,240 520,210 700,300 S 900,420 960,360"
+          d="M80,280 C 220,200 400,160 580,200 S 820,320 940,280"
           fill="none"
           stroke="rgba(212,175,55,0.18)"
           strokeWidth="2"
@@ -98,7 +93,6 @@ export default function EastPuneMap({ onZoneSelect }: Props) {
                 transition={{ type: "spring", stiffness: 220, damping: 22 }}
               />
 
-              {/* pulsing location pin */}
               <g transform={`translate(${zone.labelX}, ${zone.labelY})`}>
                 {!reduce && (
                   <circle
@@ -109,21 +103,18 @@ export default function EastPuneMap({ onZoneSelect }: Props) {
                     strokeWidth="1.5"
                   />
                 )}
-                <circle
-                  r="4"
-                  fill={isActive ? "#0a0a0c" : "#d4af37"}
-                />
+                <circle r="4" fill={isActive ? "#0a0a0c" : "#d4af37"} />
                 <text
                   x="0"
                   y="-14"
                   textAnchor="middle"
                   className="font-sans"
-                  fontSize="17"
-                  fontWeight="600"
+                  fontSize="15"
+                  fontWeight="700"
                   fill={isActive ? "#0a0a0c" : "#e8e6e1"}
                   style={{ pointerEvents: "none" }}
                 >
-                  {zone.name}
+                  {zone.shortName ?? zone.name}
                 </text>
               </g>
             </g>
@@ -131,9 +122,8 @@ export default function EastPuneMap({ onZoneSelect }: Props) {
         })}
       </svg>
 
-      {/* Floating glass peek card that follows the cursor */}
       <AnimatePresence>
-        {hovered && peek && (
+        {hovered && (
           <motion.div
             key={hovered.id}
             initial={{ opacity: 0, y: 12, scale: 0.96 }}
@@ -146,39 +136,23 @@ export default function EastPuneMap({ onZoneSelect }: Props) {
               top: Math.max(cursor.y - 40, 8),
             }}
           >
-            <div className="relative h-28 w-full">
-              <Image
-                src={peek.images[0]}
-                alt={peek.title}
-                fill
-                sizes="256px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 to-transparent" />
-              <span className="absolute bottom-2 left-3 text-xs font-medium uppercase tracking-widest text-gold-200">
+            <div className="space-y-2 p-4">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-gold-300">
                 {hovered.name}
               </span>
-            </div>
-            <div className="space-y-2 p-4">
-              <p className="font-serif text-lg leading-tight text-ivory">
-                {peek.title}
+              <p className="font-serif text-lg font-bold leading-tight text-ivory">
+                {count} building{count === 1 ? "" : "s"}
               </p>
               <p className="text-[11px] italic text-ivory/50">{hovered.vibe}</p>
-              <div className="flex items-center justify-between pt-1 text-sm">
-                <span className="text-ivory/50">
-                  {hovered.count} space{hovered.count > 1 ? "s" : ""}
-                </span>
-                <span className="font-semibold text-gold-300">
-                  <Price inr={hovered.avgRentInr} />
-                  <span className="text-[11px] font-normal text-ivory/45"> /mo</span>
-                </span>
-              </div>
-              <div className="flex items-center justify-between border-t border-ivory/10 pt-2 text-[11px]">
-                <span className="text-ivory/45">Avg. gross yield</span>
-                <span className="font-semibold text-gold-200">
-                  {hovered.avgYieldPct}% p.a.
-                </span>
-              </div>
+              {peekName && (
+                <p className="border-t border-ivory/10 pt-2 text-xs text-ivory/60">
+                  Incl. {peekName}
+                  {count > 1 ? " & more" : ""}
+                </p>
+              )}
+              <p className="pt-1 text-[11px] font-semibold text-gold-200">
+                Tap for listings → contact for insights
+              </p>
             </div>
           </motion.div>
         )}

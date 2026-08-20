@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import EnquiryForm from "./EnquiryForm";
+import WhatsAppContactForm from "./WhatsAppContactForm";
 
 const CITIES = [
   { city: "Dubai", tz: "Asia/Dubai", flag: "🇦🇪" },
@@ -93,7 +93,7 @@ export default function TimezoneCallback() {
       </p>
 
       <div className="mt-5">
-        <EnquiryForm compact source="timezone-callback" cta="Call me at my morning" />
+        <WhatsAppContactForm compact cta="WhatsApp me at my morning" />
       </div>
 
       <div className="mt-6 grid grid-cols-4 gap-2 border-t border-ivory/10 pt-5">

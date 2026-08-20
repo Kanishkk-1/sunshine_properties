@@ -1,154 +1,138 @@
-import { PROPERTIES, SPACE_TYPES } from "./properties";
+import { BUILDINGS, getBuildingsByZone } from "./buildings";
 import { ZONES } from "./zones";
-import { formatMoney } from "./currency";
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappHref } from "./contact";
 
 export interface BotReply {
   text: string;
   links?: { label: string; href: string }[];
 }
 
-const inr = (n: number) => formatMoney(n, "INR");
-
 /**
- * A lightweight, deterministic concierge "brain" that answers common questions
- * from the live property + zone data. It is intentionally dependency-free so it
- * runs instantly, 24/7, with no API key. To upgrade to a true LLM concierge,
- * forward the message (and this data as context) to your model of choice and
- * return the completion here instead.
+ * Lightweight concierge over the live building inventory. Pushes visitors to
+ * WhatsApp / contact for pricing and photos (shared personally).
  */
 export function getConciergeReply(raw: string): BotReply {
   const q = raw.toLowerCase().trim();
 
-  const mentionsZone = ZONES.find((z) => q.includes(z.name.toLowerCase()));
-  const mentionsType = SPACE_TYPES.find((t) => q.includes(t.toLowerCase()));
+  const mentionsZone = ZONES.find(
+    (z) =>
+      q.includes(z.name.toLowerCase()) ||
+      (z.shortName && q.includes(z.shortName.toLowerCase())) ||
+      (z.id === "dhole-patil" && (q.includes("dp road") || q.includes("boat club"))) ||
+      (z.id === "camp-station" && (q.includes("camp") || q.includes("mangaldas") || q.includes("station"))) ||
+      (z.id === "koregaon-park" && (q.includes("koregaon") || q.includes(" kp")))
+  );
 
-  // Greeting
+  const mentionsBuilding = BUILDINGS.find((b) =>
+    q.includes(b.name.toLowerCase())
+  );
+
   if (/^(hi|hello|hey|namaste|salaam|helo)\b/.test(q)) {
     return {
-      text: "Namaste! I'm the Sunshine concierge. Ask me about yields, rents, a specific hub like Kharadi, or the best options for an NRI investor.",
+      text: "Namaste! I'm the Sunshine Properties concierge. Ask about a hub (Kharadi, Magarpatta, KP…) or a building name — for pricing and photos, we'll connect you on WhatsApp for clear insights.",
     };
   }
 
-  // Yield questions
-  if (q.includes("yield") || q.includes("return") || q.includes("roi")) {
-    if (mentionsZone) {
-      const zoneProps = PROPERTIES.filter((p) => p.zone === mentionsZone.id);
-      const avg =
-        zoneProps.reduce((s, p) => s + p.rentalYieldPct, 0) / zoneProps.length;
-      return {
-        text: `In ${mentionsZone.name}, gross yields average about ${avg.toFixed(
-          1
-        )}% p.a. across ${zoneProps.length} space${
-          zoneProps.length > 1 ? "s" : ""
-        }. ${mentionsZone.vibe}.`,
-        links: [{ label: `See ${mentionsZone.name} spaces`, href: "/#portfolio" }],
-      };
-    }
-    const top = [...PROPERTIES].sort((a, b) => b.rentalYieldPct - a.rentalYieldPct)[0];
+  if (mentionsBuilding) {
+    const zone = ZONES.find((z) => z.id === mentionsBuilding.zoneId);
     return {
-      text: `Our commercial yields run roughly 7-10.5% p.a. The highest right now is ${top.title} in ${top.zoneName} at ${top.rentalYieldPct}%. Every listing has a live ROI calculator.`,
-      links: [{ label: `View ${top.title}`, href: `/spaces/${top.id}` }],
+      text: `${mentionsBuilding.name} is on our working list in ${zone?.name ?? "East Pune"}. Availability, rent/sale terms and photos are shared personally — contact us for clear insights.`,
+      links: [
+        { label: "WhatsApp about this building", href: whatsappHref(
+          `Hi Sanjay, I'm interested in *${mentionsBuilding.name}* (${zone?.name ?? ""}). Please share availability, pricing and photos.`
+        )},
+        { label: "Contact page", href: "/contact" },
+      ],
     };
   }
 
-  // Price / rent / budget questions
-  if (
-    q.includes("cheap") ||
-    q.includes("lowest") ||
-    q.includes("budget") ||
-    q.includes("affordable") ||
-    q.includes("starting")
-  ) {
-    const cheapest = [...PROPERTIES].sort((a, b) => a.priceInr - b.priceInr)[0];
-    return {
-      text: `The most accessible ticket is ${cheapest.title} in ${cheapest.zoneName}: ${inr(
-        cheapest.rentPerMonthInr
-      )}/mo rent (asset value ${inr(cheapest.priceInr)}), at a ${cheapest.rentalYieldPct}% yield.`,
-      links: [{ label: `View ${cheapest.title}`, href: `/spaces/${cheapest.id}` }],
-    };
-  }
-
-  // Type-specific
-  if (mentionsType) {
-    const list = PROPERTIES.filter((p) => p.type === mentionsType);
-    if (list.length) {
-      return {
-        text: `We have ${list.length} ${mentionsType.toLowerCase()} option${
-          list.length > 1 ? "s" : ""
-        }: ${list
-          .map((p) => `${p.title} (${p.zoneName}, ${p.rentalYieldPct}%)`)
-          .join("; ")}.`,
-        links: [{ label: "Filter the portfolio", href: "/#portfolio" }],
-      };
-    }
-  }
-
-  // Zone overview
   if (mentionsZone) {
+    const list = getBuildingsByZone(mentionsZone.id);
+    const sample = list
+      .slice(0, 4)
+      .map((b) => b.name)
+      .join(", ");
     return {
-      text: `${mentionsZone.name}: ${mentionsZone.vibe}. Typical rent around ${inr(
-        mentionsZone.avgRentInr
-      )}/mo and ~${mentionsZone.avgYieldPct}% gross yield.`,
-      links: [{ label: `Explore ${mentionsZone.name}`, href: "/#map" }],
+      text: `${mentionsZone.name}: ${mentionsZone.vibe}. We cover ${list.length} building${list.length === 1 ? "" : "s"} here${sample ? ` — including ${sample}` : ""}${list.length > 4 ? " and more" : ""}. Tap WhatsApp for current availability and clear insights.`,
+      links: [
+        { label: `See ${mentionsZone.name} list`, href: "/#portfolio" },
+        { label: "WhatsApp us", href: whatsappHref(DEFAULT_WHATSAPP_MESSAGE) },
+      ],
     };
   }
 
-  // NRI questions
   if (
     q.includes("nri") ||
     q.includes("abroad") ||
     q.includes("dubai") ||
     q.includes("remote") ||
-    q.includes("foreign") ||
     q.includes("overseas")
   ) {
     return {
-      text: "Absolutely, most of our buyers are NRIs. We handle everything remotely: video walkthroughs at your timezone, independent title & lease due diligence, and registration via Power of Attorney. Prices show in ₹/$/£/AED.",
-      links: [{ label: "How investing from abroad works", href: "/#nri" }],
-    };
-  }
-
-  // Lease vs buy
-  if (q.includes("lease") || q.includes("rent")) {
-    const leases = PROPERTIES.filter((p) => p.deal === "lease");
-    return {
-      text: `We have ${leases.length} spaces available for lease across offices, retail, mall units, coworking and warehousing. Want me to point you to a hub?`,
-      links: [{ label: "Browse for-lease spaces", href: "/#portfolio" }],
-    };
-  }
-  if (q.includes("buy") || q.includes("sale") || q.includes("own") || q.includes("purchase")) {
-    const sales = PROPERTIES.filter((p) => p.deal === "sale");
-    return {
-      text: sales.length
-        ? `For outright purchase, look at ${sales
-            .map((p) => `${p.title} (${p.zoneName}, ${inr(p.priceInr)})`)
-            .join("; ")}.`
-        : "Most stock is for lease, but several assets are available for outright purchase, ask and I'll share the current list.",
-      links: [{ label: "View the portfolio", href: "/#portfolio" }],
-    };
-  }
-
-  // Contact
-  if (q.includes("contact") || q.includes("call") || q.includes("visit") || q.includes("talk")) {
-    return {
-      text: "Happy to connect you. Tap below to request a timezone-friendly callback, or WhatsApp us directly.",
+      text: "We regularly work with NRIs and remote buyers. Currency view, timezone-friendly calls, and WhatsApp updates. Tell us the hub or building — Sanjay will share clear insights.",
       links: [
-        { label: "Request a callback", href: "/#nri" },
-        { label: "WhatsApp", href: "https://wa.me/912012345678" },
+        { label: "Invest from abroad", href: "/#nri" },
+        { label: "Contact", href: "/contact" },
       ],
     };
   }
 
-  // Fallback
+  if (
+    q.includes("price") ||
+    q.includes("rent") ||
+    q.includes("yield") ||
+    q.includes("rate") ||
+    q.includes("cost") ||
+    q.includes("budget")
+  ) {
+    return {
+      text: "Pricing and yields change with availability — we don't publish stale figures online. Message us with the building or area you like and we'll share clear, current insights on WhatsApp.",
+      links: [
+        { label: "WhatsApp for pricing", href: whatsappHref(DEFAULT_WHATSAPP_MESSAGE) },
+        { label: "Browse buildings", href: "/#portfolio" },
+      ],
+    };
+  }
+
+  if (q.includes("photo") || q.includes("picture") || q.includes("image")) {
+    return {
+      text: "We share building photos and walkthroughs on request so you get the latest view of the space. Tell us which building — we'll send them on WhatsApp.",
+      links: [{ label: "Request photos", href: whatsappHref(DEFAULT_WHATSAPP_MESSAGE) }],
+    };
+  }
+
+  if (q.includes("contact") || q.includes("call") || q.includes("visit") || q.includes("talk") || q.includes("office")) {
+    return {
+      text: "Our office is at Hermes Paras Society, Central Avenue Road, Kalyani Nagar, Pune. Call or WhatsApp Sanjay anytime.",
+      links: [
+        { label: "Contact & map", href: "/contact" },
+        { label: "WhatsApp", href: whatsappHref(DEFAULT_WHATSAPP_MESSAGE) },
+      ],
+    };
+  }
+
+  if (q.includes("sanjay") || q.includes("owner") || q.includes("who")) {
+    return {
+      text: "Sunshine Properties is led by Sanjay — 18 years in residential & commercial across East Pune. Happy to connect you directly.",
+      links: [
+        { label: "Meet Sanjay", href: "/#principal" },
+        { label: "WhatsApp Sanjay", href: whatsappHref(DEFAULT_WHATSAPP_MESSAGE) },
+      ],
+    };
+  }
+
   return {
-    text: "I can help with yields, rents, specific hubs (Kharadi, Viman Nagar, Hadapsar…), space types (office, retail, warehouse) or investing as an NRI. What would you like to know?",
-    links: [{ label: "See all spaces", href: "/#portfolio" }],
+    text: `We cover ${BUILDINGS.length}+ commercial buildings across Viman Nagar, Kalyani Nagar, Kharadi, Magarpatta, Koregaon Park, DP Road and Camp. Name a hub or building — or contact us for clear insights.`,
+    links: [
+      { label: "See all buildings", href: "/#portfolio" },
+      { label: "Contact", href: "/contact" },
+    ],
   };
 }
 
 export const CONCIERGE_SUGGESTIONS = [
-  "What's the yield on Kharadi offices?",
-  "Cheapest option?",
+  "Buildings in Kharadi?",
+  "Magarpatta options",
   "I'm an NRI in Dubai",
-  "Show me warehouses",
+  "How do I contact Sanjay?",
 ];

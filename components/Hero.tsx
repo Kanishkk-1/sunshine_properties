@@ -54,13 +54,13 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="mb-6 text-xs uppercase tracking-widest2 text-gold-300/90"
+          className="mb-6 text-xs font-semibold uppercase tracking-widest2 text-gold-300/90"
         >
-          East Pune | Offices | Retail | Malls | Warehousing
+          Sunshine Properties · East Pune · 18 years
         </motion.p>
 
-        <h1 className="font-serif text-5xl font-medium leading-[1.05] text-ivory sm:text-6xl md:text-7xl lg:text-8xl">
-          {["Own commercial", "the ", "addresses that work."].map((line, i) => (
+        <h1 className="font-serif text-5xl font-bold leading-[1.05] text-ivory sm:text-6xl md:text-7xl lg:text-8xl">
+          {["Commercial spaces", "with clear", "insights."].map((line, i) => (
             <motion.span
               key={i}
               initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
@@ -72,11 +72,11 @@ export default function Hero() {
               }}
               className="block"
             >
-              {i === 1 ? (
+              {i === 2 ? (
                 <>
-                  addresses that <span className="italic text-gold-gradient">work.</span>
+                  <span className="italic text-gold-gradient">insights.</span>
                 </>
-              ) : i === 2 ? null : (
+              ) : (
                 line
               )}
             </motion.span>
@@ -89,9 +89,9 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1 }}
           className="mx-auto mt-7 max-w-xl text-base text-ivory/70 sm:text-lg"
         >
-          Grade A offices, high-street retail, mall anchors and warehousing
-          across Kharadi, Viman Nagar and beyond, leased and sold for investors
-          who want income, not just an address.
+          Offices and commercial buildings across Viman Nagar, Kalyani Nagar,
+          Kharadi, Magarpatta, Koregaon Park and more — contact us for
+          availability, pricing and photos.
         </motion.p>
 
         <motion.div
@@ -104,17 +104,17 @@ export default function Hero() {
             as="a"
             href="#map"
             cursor="link"
-            className="rounded-full bg-gold-sheen px-8 py-4 text-sm font-semibold text-charcoal-950 shadow-xl shadow-gold-500/25"
+            className="rounded-full bg-gold-sheen px-8 py-4 text-sm font-bold text-charcoal-950 shadow-xl shadow-gold-500/25"
           >
             Explore the map
           </Magnetic>
           <Magnetic
             as="a"
-            href="#portfolio"
+            href="/contact"
             cursor="link"
-            className="rounded-full border border-ivory/25 px-8 py-4 text-sm font-semibold text-ivory backdrop-blur-sm transition-colors hover:bg-ivory/5"
+            className="rounded-full border border-ivory/25 px-8 py-4 text-sm font-bold text-ivory backdrop-blur-sm transition-colors hover:bg-ivory/5"
           >
-            View the portfolio
+            Contact for insights
           </Magnetic>
         </motion.div>
 
@@ -126,15 +126,15 @@ export default function Hero() {
           className="mx-auto mt-14 grid max-w-lg grid-cols-3 gap-4 border-t border-ivory/10 pt-6"
         >
           {[
-            { v: <Counter to={2.4} decimals={1} prefix="" suffix="M" />, l: "Sqft transacted" },
-            { v: <Counter to={9} suffix="%" />, l: "Avg. rental yield" },
-            { v: <Counter to={17} suffix="+" />, l: "Countries of NRIs" },
+            { v: <Counter to={18} suffix="" />, l: "Years experience" },
+            { v: <Counter to={55} suffix="+" />, l: "Buildings covered" },
+            { v: <Counter to={7} suffix="" />, l: "Key hubs" },
           ].map((s, i) => (
             <div key={i} className="text-center">
-              <div className="font-serif text-2xl text-gold-300 sm:text-3xl">
+              <div className="font-serif text-2xl font-bold text-gold-300 sm:text-3xl">
                 {s.v}
               </div>
-              <div className="mt-1 text-[11px] uppercase tracking-widest text-ivory/50">
+              <div className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-ivory/50">
                 {s.l}
               </div>
             </div>

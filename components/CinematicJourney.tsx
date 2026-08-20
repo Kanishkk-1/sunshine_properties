@@ -27,9 +27,9 @@ const CHAPTERS: Chapter[] = [
       "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=2000&q=80",
   },
   {
-    zone: "Wagholi & Hadapsar",
-    title: "The engine room",
-    line: "SEZ campuses and Grade A warehousing on Pune's fastest-growing corridor. Where scaling teams and supply chains put down roots.",
+    zone: "Magarpatta",
+    title: "The campus corridor",
+    line: "IT / SEZ campuses and commercial towers — Capita, Marvel Fuego, Destination Centre and more. Where scaling teams put down roots.",
     image:
       "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=2000&q=80",
   },

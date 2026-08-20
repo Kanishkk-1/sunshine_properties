@@ -17,7 +17,7 @@ export async function generateMetadata({
   return {
     title: property
       ? `${property.title} | Brochure`
-      : "Brochure | Sunshine Commercial",
+      : "Brochure | Sunshine Properties",
   };
 }
 

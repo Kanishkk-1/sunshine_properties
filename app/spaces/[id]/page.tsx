@@ -16,7 +16,7 @@ export async function generateMetadata({
   const property = getProperty(id);
   if (!property) return { title: "Space not found | Sunshine Properties" };
   return {
-    title: `${property.title}, ${property.zoneName} | Sunshine Commercial`,
+    title: `${property.title}, ${property.zoneName} | Sunshine Properties`,
     description: property.description,
     openGraph: {
       title: `${property.title}, ${property.zoneName}`,

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import Reveal from "./Reveal";
+import { FIRM, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact";
 
 export default function Footer() {
   return (
@@ -11,56 +13,82 @@ export default function Footer() {
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-10 pb-16 md:flex-row md:items-end">
             <div className="max-w-md">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-sheen font-serif text-lg font-bold text-charcoal-950">
-                  S
-                </span>
-                <span className="font-serif text-2xl text-ivory">
-                  Sunshine Commercial
-                </span>
+              <div className="mb-5 flex items-center gap-4">
+                <div className="relative h-14 w-14 overflow-hidden rounded-full border border-gold-400/30">
+                  <Image
+                    src={FIRM.ownerImage}
+                    alt={FIRM.owner}
+                    fill
+                    sizes="56px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <span className="font-serif text-2xl font-bold text-ivory">
+                    {FIRM.name}
+                  </span>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-gold-300/80">
+                    {FIRM.owner} · {FIRM.experienceYears} yrs
+                  </p>
+                </div>
               </div>
               <p className="text-ivory/55">
-                Grade A offices, retail, malls and warehousing across East Pune.
-                Leased and sold to investors and occupiers, from anywhere in the
-                world.
+                Residential & commercial property across East Pune — Viman
+                Nagar, Kalyani Nagar, Kharadi, Magarpatta, Koregaon Park, DP
+                Road and Camp. Contact us for clear insights on every listing.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm">
               <div className="flex flex-col gap-3">
-                <span className="mb-1 text-xs uppercase tracking-widest text-gold-300/70">
+                <span className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold-300/70">
                   Explore
                 </span>
                 <Link href="/#map" className="text-ivory/60 hover:text-ivory">
-                  The East Pune Map
+                  The Map
                 </Link>
-                <Link href="/#portfolio" className="text-ivory/60 hover:text-ivory">
-                  Portfolio
+                <Link href="/properties" className="text-ivory/60 hover:text-ivory">
+                  Properties
                 </Link>
                 <Link href="/insights" className="text-ivory/60 hover:text-ivory">
                   Insights
                 </Link>
                 <Link href="/team" className="text-ivory/60 hover:text-ivory">
-                  About & team
+                  About
                 </Link>
-                <Link href="/#nri" className="text-ivory/60 hover:text-ivory">
-                  Invest from abroad
+                <Link href="/contact" className="text-ivory/60 hover:text-ivory">
+                  Contact
                 </Link>
               </div>
               <div className="flex flex-col gap-3">
-                <span className="mb-1 text-xs uppercase tracking-widest text-gold-300/70">
+                <span className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold-300/70">
                   Reach us
                 </span>
-                <a href="tel:+912012345678" className="text-ivory/60 hover:text-ivory">
-                  +91 20 1234 5678
+                <a
+                  href={`tel:+${FIRM.phoneE164}`}
+                  className="font-semibold text-ivory/60 hover:text-ivory"
+                >
+                  {FIRM.phoneDisplay}
                 </a>
                 <a
-                  href="mailto:care@sunshineproperties.in"
+                  href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-ivory/60 hover:text-ivory"
                 >
-                  care@sunshineproperties.in
+                  WhatsApp Sanjay
                 </a>
-                <span className="text-ivory/60">Kharadi, Pune 411014</span>
+                <span className="max-w-[14rem] text-ivory/50">
+                  {FIRM.addressShort}
+                </span>
+                <a
+                  href={FIRM.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-300/80 hover:text-gold-200"
+                >
+                  Directions →
+                </a>
               </div>
             </div>
           </div>
@@ -69,20 +97,23 @@ export default function Footer() {
         <div className="hairline" />
 
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-xs text-ivory/40 md:flex-row">
-          <p>© {new Date().getFullYear()} Sunshine Commercial. Crafted with care in Pune.</p>
+          <p>
+            © {new Date().getFullYear()} {FIRM.name}. Kalyani Nagar, Pune.
+          </p>
           <div className="flex gap-6">
-            <span className="hover:text-ivory/70">Privacy</span>
-            <span className="hover:text-ivory/70">Terms</span>
-            <span className="hover:text-ivory/70">RERA</span>
+            <Link href="/contact" className="hover:text-ivory/70">
+              Contact
+            </Link>
+            <a
+              href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ivory/70"
+            >
+              WhatsApp
+            </a>
           </div>
         </div>
-      </div>
-
-      {/* Oversized wordmark watermark */}
-      <div className="pointer-events-none select-none overflow-hidden">
-        <p className="translate-y-8 text-center font-serif text-[16vw] font-black leading-none text-ivory/[0.03]">
-          SUNSHINE
-        </p>
       </div>
     </footer>
   );
