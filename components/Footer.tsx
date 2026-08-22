@@ -78,16 +78,23 @@ export default function Footer() {
                 >
                   WhatsApp Sanjay
                 </a>
-                <span className="max-w-[14rem] text-ivory/50">
-                  {FIRM.addressShort}
-                </span>
+                <address className="max-w-[16rem] not-italic leading-relaxed text-ivory/50">
+                  {FIRM.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                  <span className="mt-1 block text-ivory/40">
+                    {FIRM.landmark}
+                  </span>
+                </address>
                 <a
                   href={FIRM.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gold-300/80 hover:text-gold-200"
                 >
-                  Directions →
+                  Open in Google Maps →
                 </a>
               </div>
             </div>

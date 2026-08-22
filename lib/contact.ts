@@ -17,7 +17,7 @@ export const FIRM = {
   ],
   addressShort: "Hermes Paras Society, Kalyani Nagar, Pune 411006",
   landmark: "Above Amritsari Kulcha Hotel",
-  mapsUrl: "https://maps.app.goo.gl/F87XDwgYA3mw8Pq77",
+  mapsUrl: "https://maps.app.goo.gl/N3QNFofJHNJPpvTY6?g_st=ac",
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=Hermes+Paras+Society+Central+Avenue+Road+Kalyani+Nagar+Pune+411006&z=16&output=embed",
   ownerImage: "/images/sanjay-owner.jpg",
