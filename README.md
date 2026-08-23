@@ -52,3 +52,7 @@ lib/                          properties.ts, zones.ts, currency.ts (mock data)
 - **Theme colours / fonts**: `tailwind.config.ts` and `app/globals.css`.
 
 Imagery is loaded from Unsplash for the sample; swap the URLs in `lib/properties.ts` and `components/Hero.tsx` for the client's own photography.
+
+## Deployment
+
+Set the environment variables from `.env.example` in your hosting provider's dashboard (do not commit `.env.local`).
