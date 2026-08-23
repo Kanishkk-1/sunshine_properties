@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "./Reveal";
+import SocialLinks from "./SocialLinks";
 import { FIRM, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact";
 
 export default function Footer() {
@@ -37,6 +38,7 @@ export default function Footer() {
                 Nagar, Kalyani Nagar, Kharadi, Magarpatta, Koregaon Park, DP
                 Road and Camp. Contact us for clear insights on every listing.
               </p>
+              <SocialLinks className="mt-6" />
             </div>
 
             <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm">

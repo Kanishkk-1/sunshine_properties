@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import WhatsAppContactForm from "@/components/WhatsAppContactForm";
+import SocialLinks from "@/components/SocialLinks";
 import { FIRM, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -68,6 +69,12 @@ export default function ContactPage() {
                     >
                       Open in Google Maps →
                     </a>
+                  </div>
+                  <div className="mt-6 border-t border-gold-400/10 pt-5">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-gold-300/70">
+                      Follow us
+                    </span>
+                    <SocialLinks className="mt-3" />
                   </div>
                 </div>
 

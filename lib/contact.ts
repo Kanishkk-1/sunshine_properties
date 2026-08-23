@@ -23,6 +23,12 @@ export const FIRM = {
   ownerImage: "/images/sanjay-owner.jpg",
 } as const;
 
+/** Social profiles. Leave a value empty to hide that icon everywhere. */
+export const SOCIAL = {
+  instagram: "https://www.instagram.com/sunshinepropertiespune",
+  facebook: "",
+} as const;
+
 export function whatsappHref(message: string): string {
   return `https://wa.me/${FIRM.phoneE164}?text=${encodeURIComponent(message)}`;
 }
