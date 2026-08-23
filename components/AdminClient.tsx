@@ -280,7 +280,7 @@ export default function AdminClient() {
                 key={newDraft.id}
                 property={newDraft}
                 onSave={saveNewProperty}
-                onDelete={cancelNewProperty}
+                onDelete={async () => cancelNewProperty()}
                 saving={saving}
                 isNew
                 onCancel={cancelNewProperty}
