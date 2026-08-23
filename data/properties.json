@@ -1,0 +1,745 @@
+[
+  {
+    "id": "dnk-square",
+    "name": "DNK Square",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "nyati-empress",
+    "name": "Nyati Empress",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "nyati-millennium",
+    "name": "Nyati Millennium",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "sky-vista",
+    "name": "Sky Vista",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "lunkad-sky-station",
+    "name": "Lunkad Sky Station",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "solitaire-business-hub-vn",
+    "name": "Solitaire Business Hub",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "giga-space",
+    "name": "Giga Space",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "east-court",
+    "name": "East Court",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "10-biz-park",
+    "name": "10 Biz Park",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "gagan-truno",
+    "name": "Gagan Truno",
+    "zoneId": "viman-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "cerebrum-it-park",
+    "name": "Cerebrum IT Park",
+    "zoneId": "kalyani-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "solitaire-business-hub-kn",
+    "name": "Solitaire Business Hub",
+    "zoneId": "kalyani-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "gera-77",
+    "name": "Gera 77",
+    "zoneId": "kalyani-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "bramha-business-park-kn",
+    "name": "Bramha Business Park",
+    "zoneId": "kalyani-nagar",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "platinum-towers",
+    "name": "The Platinum Towers",
+    "zoneId": "kharadi",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "gera-imperium-alpha",
+    "name": "Gera Imperium Alpha",
+    "zoneId": "kharadi",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "kolte-city-vista",
+    "name": "Kolte City Vista",
+    "zoneId": "kharadi",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "capita-magarpatta",
+    "name": "Capita",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "marvel-fuego",
+    "name": "Marvel Fuego",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "destination-centre",
+    "name": "Destination Centre",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "the-atrium",
+    "name": "The Atrium",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "tower-15",
+    "name": "Tower 15",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "msquare",
+    "name": "Msquare",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "matrix-forex",
+    "name": "Matrix Forex Services",
+    "zoneId": "magarpatta",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "platinum-capital",
+    "name": "Platinum Capital",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "jewel-tower",
+    "name": "Jewel Tower",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "power-point",
+    "name": "Power Point",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "the-greens",
+    "name": "The Greens",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "liberty-kp",
+    "name": "Liberty Phase I & II",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "ganga-cascade",
+    "name": "Ganga Cascade",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "green-terrace",
+    "name": "Green Terrace",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "verdant-84",
+    "name": "Verdant 84",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "omicron",
+    "name": "Omicron",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "merlin",
+    "name": "Merlin",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "gera-garden",
+    "name": "Gera Garden",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "gera-sterling",
+    "name": "Gera Sterling",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "godrej-millennium",
+    "name": "Godrej Millennium",
+    "zoneId": "koregaon-park",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "manikchand-icon",
+    "name": "Manikchand Icon",
+    "zoneId": "dhole-patil",
+    "road": "Dhole Patil Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "akshay-complex",
+    "name": "Akshay Complex",
+    "zoneId": "dhole-patil",
+    "road": "Dhole Patil Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "millennium-dp",
+    "name": "Millennium",
+    "zoneId": "dhole-patil",
+    "road": "Dhole Patil Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "gagan-uno",
+    "name": "Gagan Uno",
+    "zoneId": "dhole-patil",
+    "road": "Dhole Patil Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "desai-house",
+    "name": "Desai House",
+    "zoneId": "dhole-patil",
+    "road": "Dhole Patil Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "city-tower",
+    "name": "City Tower",
+    "zoneId": "dhole-patil",
+    "road": "Boat Club Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "city-point",
+    "name": "City Point",
+    "zoneId": "dhole-patil",
+    "road": "Boat Club Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "nucleus-mall-camp",
+    "name": "Nucleus Mall",
+    "zoneId": "camp-station",
+    "road": "Camp",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "bramha-boulevard",
+    "name": "Bramha Boulevard",
+    "zoneId": "camp-station",
+    "road": "Camp",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "connaught-place",
+    "name": "Connaught Place",
+    "zoneId": "camp-station",
+    "road": "Mangaldas Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "metro-house",
+    "name": "Metro House",
+    "zoneId": "camp-station",
+    "road": "Mangaldas Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "sohrab-hall",
+    "name": "Sohrab Hall",
+    "zoneId": "camp-station",
+    "road": "Pune Station Road",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:07:25.083Z",
+    "updatedAt": "2026-08-22T15:07:25.083Z"
+  },
+  {
+    "id": "property-mt4jfh86",
+    "name": "",
+    "zoneId": "kalyani-nagar",
+    "road": "",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:33:17.431Z",
+    "updatedAt": "2026-08-22T15:33:17.431Z"
+  },
+  {
+    "id": "property-mt4jfi96",
+    "name": "",
+    "zoneId": "kalyani-nagar",
+    "road": "",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:33:18.762Z",
+    "updatedAt": "2026-08-22T15:33:18.762Z"
+  },
+  {
+    "id": "property-mt4jfisn",
+    "name": "",
+    "zoneId": "kalyani-nagar",
+    "road": "",
+    "segment": "commercial",
+    "deals": [
+      "lease",
+      "sale"
+    ],
+    "description": "",
+    "visible": true,
+    "createdAt": "2026-08-22T15:33:19.463Z",
+    "updatedAt": "2026-08-22T15:33:19.463Z"
+  }
+]

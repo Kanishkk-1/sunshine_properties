@@ -1,213 +1,407 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { PROPERTIES, type Property } from "@/lib/properties";
+import AdminLogin from "./admin/AdminLogin";
+import PropertyEditorForm from "./admin/PropertyEditorForm";
+import { ZONES, getZone } from "@/lib/zones";
+import type { PropertyListing } from "@/lib/property-types";
 
-const STORAGE_KEY = "sp-admin-draft";
+const EMPTY_NEW: Omit<PropertyListing, "id" | "createdAt" | "updatedAt"> = {
+  name: "",
+  zoneId: "kalyani-nagar",
+  road: "",
+  segment: "commercial",
+  deals: ["lease", "sale"],
+  description: "",
+  visible: true,
+};
 
-type Draft = Record<string, Partial<Property> & { hidden?: boolean }>;
-
-/**
- * Lightweight, no-backend Admin CMS (demo).
- *
- * It lets the client edit headline fields, toggle availability / visibility and
- * export the result as JSON, all persisted to localStorage so nothing is lost
- * on refresh. To make edits permanent for every visitor, wire the "Export JSON"
- * output into a database or CMS (e.g. save to Postgres / Sanity / a JSON file
- * in the repo) and read from it in lib/properties.ts.
- */
 export default function AdminClient() {
-  const [draft, setDraft] = useState<Draft>({});
-  const [saved, setSaved] = useState(false);
+  const [authed, setAuthed] = useState<boolean | null>(null);
+  const [properties, setProperties] = useState<PropertyListing[]>([]);
+  const [search, setSearch] = useState("");
+  const [zoneFilter, setZoneFilter] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState("");
+  const [storage, setStorage] = useState<"supabase" | "file" | null>(null);
+  const [newDraft, setNewDraft] = useState<PropertyListing | null>(null);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setDraft(JSON.parse(raw));
-    } catch {
-      /* noop */
+  const showToast = (t: string) => {
+    setToast(t);
+    setTimeout(() => setToast(""), 2500);
+  };
+
+  const loadSession = useCallback(async () => {
+    const res = await fetch("/api/admin/session");
+    const json = await res.json();
+    setAuthed(json.authenticated === true);
+  }, []);
+
+  const loadProperties = useCallback(async () => {
+    const [propsRes, statusRes] = await Promise.all([
+      fetch("/api/admin/properties"),
+      fetch("/api/admin/status"),
+    ]);
+    if (propsRes.ok) {
+      const json = await propsRes.json();
+      setProperties(json.properties ?? []);
+    }
+    if (statusRes.ok) {
+      const status = await statusRes.json();
+      setStorage(status.storage ?? "file");
     }
   }, []);
 
-  const persist = (next: Draft) => {
-    setDraft(next);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    setSaved(true);
-    setTimeout(() => setSaved(false), 1500);
-  };
+  useEffect(() => {
+    loadSession();
+  }, [loadSession]);
 
-  const update = (id: string, patch: Partial<Property> & { hidden?: boolean }) => {
-    persist({ ...draft, [id]: { ...draft[id], ...patch } });
-  };
+  useEffect(() => {
+    if (authed) loadProperties();
+  }, [authed, loadProperties]);
 
-  const merged = (p: Property) => ({ ...p, ...draft[p.id] });
-
-  const exportJson = () => {
-    const full = PROPERTIES.map((p) => merged(p));
-    const blob = new Blob([JSON.stringify(full, null, 2)], {
-      type: "application/json",
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return properties.filter((p) => {
+      if (zoneFilter && p.zoneId !== zoneFilter) return false;
+      if (!q) return true;
+      const zone = getZone(p.zoneId)?.name ?? "";
+      return (
+        p.name.toLowerCase().includes(q) ||
+        zone.toLowerCase().includes(q) ||
+        (p.road?.toLowerCase().includes(q) ?? false)
+      );
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "sunshine-properties.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  }, [properties, search, zoneFilter]);
 
-  const resetAll = () => {
-    if (confirm("Discard all local edits and revert to defaults?")) {
-      localStorage.removeItem(STORAGE_KEY);
-      setDraft({});
+  const saveProperty = async (p: PropertyListing) => {
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/properties", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(p),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      setProperties(json.properties);
+      setExpanded(p.id);
+      showToast("Property saved");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Save failed");
+    } finally {
+      setSaving(false);
     }
   };
 
+  const createProperty = () => {
+    const t = new Date().toISOString();
+    setNewDraft({
+      id: `draft-${Date.now().toString(36)}`,
+      ...EMPTY_NEW,
+      createdAt: t,
+      updatedAt: t,
+    });
+    setExpanded(null);
+    requestAnimationFrame(() => {
+      document
+        .getElementById("add-property-panel")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
+  const cancelNewProperty = () => {
+    setNewDraft(null);
+  };
+
+  const saveNewProperty = async (p: PropertyListing) => {
+    setSaving(true);
+    try {
+      const { id: _draftId, createdAt: _c, updatedAt: _u, ...payload } = p;
+      const res = await fetch("/api/admin/properties", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      setProperties(json.properties);
+      setNewDraft(null);
+      setExpanded(json.property?.id ?? null);
+      showToast("Property added to website");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Could not add property");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const deleteProperty = async (id: string) => {
+    if (!confirm("Delete this property? This cannot be undone.")) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`/api/admin/properties?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      setProperties(json.properties);
+      setExpanded(null);
+      showToast("Property deleted");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const logout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    setAuthed(false);
+  };
+
+  if (authed === null) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-charcoal-950 text-ivory/50">
+        Loading…
+      </div>
+    );
+  }
+
+  if (!authed) {
+    return (
+      <AdminLogin
+        onSuccess={() => {
+          setAuthed(true);
+          loadProperties();
+        }}
+      />
+    );
+  }
+
   return (
-    <main className="min-h-screen bg-charcoal-950 px-6 py-10">
-      <div className="mx-auto max-w-5xl">
-        {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-sheen font-serif text-sm font-bold text-charcoal-950">
-                S
-              </span>
-              <h1 className="font-serif text-2xl text-ivory">Admin · Listings</h1>
-            </div>
-            <p className="mt-1 text-sm text-ivory/50">
-              Edit headline fields and availability. Changes save locally; export
-              JSON to publish.
-            </p>
-          </div>
+    <div className="min-h-screen bg-charcoal-950">
+      {/* Top bar */}
+      <header className="sticky top-0 z-40 border-b border-gold-400/10 bg-charcoal-950/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <div className="flex items-center gap-3">
-            {saved && <span className="text-sm text-green-400">Saved ✓</span>}
-            <button
-              onClick={exportJson}
-              className="rounded-full bg-gold-sheen px-5 py-2.5 text-sm font-semibold text-charcoal-950"
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-sheen font-serif text-sm font-bold text-charcoal-950">
+              S
+            </span>
+            <div>
+              <h1 className="font-serif text-xl font-bold text-ivory">
+                Property admin
+              </h1>
+              <p className="text-xs text-ivory/45">
+                {properties.length} listings ·{" "}
+                {storage === "supabase" ? (
+                  <span className="text-green-400">Database: Supabase ✓</span>
+                ) : storage === "file" ? (
+                  <span className="text-amber-400">Database: Local file (add Supabase for hosting)</span>
+                ) : (
+                  "Loading…"
+                )}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/properties"
+              target="_blank"
+              className="rounded-full border border-gold-400/25 px-4 py-2 text-sm font-semibold text-ivory/70 hover:text-ivory"
             >
-              Export JSON
-            </button>
-            <button
-              onClick={resetAll}
-              className="rounded-full border border-ivory/20 px-5 py-2.5 text-sm text-ivory/70 hover:bg-ivory/5"
-            >
-              Reset
-            </button>
-            <Link href="/" className="text-sm text-ivory/50 hover:text-ivory">
-              ← Site
+              View site ↗
             </Link>
+            <button
+              onClick={logout}
+              className="rounded-full border border-ivory/15 px-4 py-2 text-sm text-ivory/50 hover:text-ivory"
+            >
+              Log out
+            </button>
           </div>
         </div>
+      </header>
 
-        {/* Notice */}
-        <div className="mt-6 rounded-2xl border border-gold-400/20 bg-gold-400/5 p-4 text-sm text-ivory/70">
-          Demo CMS: edits persist in your browser only. To publish for all
-          visitors, connect the exported JSON to a database or headless CMS.
+      <main className="mx-auto max-w-6xl px-6 py-8">
+        {/* Help banner */}
+        <div className="mb-8 rounded-2xl border border-gold-400/15 bg-gold-400/5 p-5 text-sm leading-relaxed text-ivory/70">
+          <strong className="text-ivory">How to use:</strong> Click a property
+          to edit. Upload photos — they are stored in{" "}
+          {storage === "supabase" ? "Supabase" : "your computer (local only)"}.
+          See <code className="text-gold-300">SUPABASE_SETUP.md</code> to connect
+          a cloud database for hosting.
         </div>
 
-        {/* Listings */}
-        <div className="mt-8 space-y-4">
-          {PROPERTIES.map((base) => {
-            const p = merged(base);
+        {/* Toolbar */}
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search properties…"
+            className="w-full rounded-xl border border-gold-400/20 bg-charcoal-900 px-4 py-3 text-ivory outline-none focus:border-gold-400/50 sm:max-w-sm"
+          />
+          <button
+            onClick={createProperty}
+            disabled={saving || !!newDraft}
+            className="shrink-0 rounded-full bg-gold-sheen px-6 py-3 text-sm font-bold text-charcoal-950 disabled:opacity-60"
+          >
+            + Add new property
+          </button>
+        </div>
+
+        {/* New property form — always at top when adding */}
+        {newDraft && (
+          <div
+            id="add-property-panel"
+            className="mb-8 overflow-hidden rounded-2xl border-2 border-gold-400/50 bg-charcoal-900 shadow-lg shadow-gold-500/10"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-gold-400/20 bg-gold-400/10 px-5 py-4">
+              <div>
+                <h2 className="font-serif text-xl font-bold text-ivory">
+                  Add new property
+                </h2>
+                <p className="mt-0.5 text-sm text-ivory/55">
+                  Fill in the details below, then click{" "}
+                  <strong className="text-gold-200">Add property to website</strong>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={cancelNewProperty}
+                className="shrink-0 rounded-full border border-ivory/20 px-4 py-2 text-sm text-ivory/60 hover:text-ivory"
+              >
+                ✕ Close
+              </button>
+            </div>
+            <div className="px-5 pb-5 pt-2">
+              <PropertyEditorForm
+                key={newDraft.id}
+                property={newDraft}
+                onSave={saveNewProperty}
+                onDelete={cancelNewProperty}
+                saving={saving}
+                isNew
+                onCancel={cancelNewProperty}
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="mb-6 flex flex-wrap gap-2">
+          <FilterChip
+            active={!zoneFilter}
+            onClick={() => setZoneFilter(null)}
+            label="All areas"
+          />
+          {ZONES.map((z) => (
+            <FilterChip
+              key={z.id}
+              active={zoneFilter === z.id}
+              onClick={() => setZoneFilter(z.id)}
+              label={z.shortName ?? z.name}
+            />
+          ))}
+        </div>
+
+        {/* List */}
+        <div className="space-y-3">
+          {filtered.map((p) => {
+            const zone = getZone(p.zoneId);
+            const open = expanded === p.id;
             return (
               <div
                 key={p.id}
-                className={`rounded-2xl border border-gold-400/10 bg-charcoal-900 p-5 ${
-                  draft[p.id]?.hidden ? "opacity-50" : ""
-                }`}
+                className={`overflow-hidden rounded-2xl border bg-charcoal-900 transition-colors ${
+                  open
+                    ? "border-gold-400/35"
+                    : "border-gold-400/10"
+                } ${!p.visible ? "opacity-60" : ""}`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="font-serif text-lg text-ivory">{p.title}</div>
-                    <div className="text-xs text-ivory/45">
-                      {p.zoneName} · {p.type} · Grade {p.grade}
+                <button
+                  type="button"
+                  onClick={() => setExpanded(open ? null : p.id)}
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-serif text-lg font-bold text-ivory">
+                        {p.name || "Untitled property"}
+                      </span>
+                      {!p.visible && (
+                        <span className="rounded-full bg-charcoal-700 px-2 py-0.5 text-[10px] font-bold uppercase text-ivory/50">
+                          Hidden
+                        </span>
+                      )}
+                      {p.imageUrl && (
+                        <span className="rounded-full bg-gold-400/15 px-2 py-0.5 text-[10px] font-bold text-gold-300">
+                          Photo
+                        </span>
+                      )}
                     </div>
+                    <p className="mt-0.5 text-sm text-ivory/45">
+                      {zone?.name}
+                      {p.road ? ` · ${p.road}` : ""} · {p.segment}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() =>
-                        update(p.id, {
-                          deal: p.deal === "lease" ? "sale" : "lease",
-                        })
-                      }
-                      className="rounded-full border border-gold-400/20 px-3 py-1.5 text-xs text-ivory/70 hover:bg-gold-400/10"
-                    >
-                      {p.deal === "lease" ? "For Lease" : "For Sale"}
-                    </button>
-                    <button
-                      onClick={() => update(p.id, { hidden: !draft[p.id]?.hidden })}
-                      className="rounded-full border border-gold-400/20 px-3 py-1.5 text-xs text-ivory/70 hover:bg-gold-400/10"
-                    >
-                      {draft[p.id]?.hidden ? "Hidden" : "Visible"}
-                    </button>
-                  </div>
-                </div>
+                  <span className="shrink-0 text-gold-300/80">
+                    {open ? "▲" : "▼"}
+                  </span>
+                </button>
 
-                <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                  <Field
-                    label="Rent / month (₹)"
-                    value={p.rentPerMonthInr}
-                    onChange={(v) => update(p.id, { rentPerMonthInr: Number(v) })}
-                    type="number"
-                  />
-                  <Field
-                    label="Asset value (₹)"
-                    value={p.priceInr}
-                    onChange={(v) => update(p.id, { priceInr: Number(v) })}
-                    type="number"
-                  />
-                  <Field
-                    label="Yield (%)"
-                    value={p.rentalYieldPct}
-                    onChange={(v) => update(p.id, { rentalYieldPct: Number(v) })}
-                    type="number"
-                  />
-                  <Field
-                    label="Availability"
-                    value={p.availability}
-                    onChange={(v) => update(p.id, { availability: v })}
-                  />
-                  <Field
-                    label="Tagline"
-                    value={p.tagline}
-                    onChange={(v) => update(p.id, { tagline: v })}
-                    className="sm:col-span-2"
-                  />
-                </div>
+                {open && (
+                  <div className="border-t border-gold-400/10 px-5 pb-5">
+                    <PropertyEditorForm
+                      key={p.id}
+                      property={p}
+                      onSave={saveProperty}
+                      onDelete={deleteProperty}
+                      saving={saving}
+                    />
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
-      </div>
-    </main>
+
+        {filtered.length === 0 && (
+          <p className="py-16 text-center text-ivory/50">
+            No properties match your search.
+          </p>
+        )}
+      </main>
+
+      {toast && (
+        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-charcoal-800 px-6 py-3 text-sm font-semibold text-gold-200 shadow-xl ring-1 ring-gold-400/20">
+          {toast}
+        </div>
+      )}
+    </div>
   );
 }
 
-function Field({
+function FilterChip({
+  active,
+  onClick,
   label,
-  value,
-  onChange,
-  type = "text",
-  className = "",
 }: {
+  active: boolean;
+  onClick: () => void;
   label: string;
-  value: string | number;
-  onChange: (v: string) => void;
-  type?: string;
-  className?: string;
 }) {
   return (
-    <label className={`block ${className}`}>
-      <span className="mb-1 block text-[11px] uppercase tracking-wide text-ivory/40">
-        {label}
-      </span>
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-gold-400/15 bg-charcoal-800 px-3 py-2 text-sm text-ivory outline-none focus:border-gold-400/50"
-      />
-    </label>
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-full px-3 py-1.5 text-xs font-bold ${
+        active
+          ? "bg-gold-sheen text-charcoal-950"
+          : "border border-gold-400/20 text-ivory/55 hover:text-ivory"
+      }`}
+    >
+      {label}
+    </button>
   );
 }

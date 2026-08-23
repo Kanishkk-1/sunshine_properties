@@ -2,35 +2,22 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { BUILDINGS, buildingInitials, type Building } from "@/lib/buildings";
+import { AnimatePresence } from "framer-motion";
 import { ZONES, getZone } from "@/lib/zones";
-import {
-  buildingWhatsAppMessage,
-  whatsappHref,
-  DEFAULT_WHATSAPP_MESSAGE,
-} from "@/lib/contact";
+import { whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact";
+import { usePropertyListings } from "@/hooks/usePropertyListings";
+import PropertyListingCard from "@/components/PropertyListingCard";
 
 type SegmentFilter = "all" | "commercial" | "residential";
 type DealFilter = "all" | "lease" | "sale";
 
-const ZONE_ACCENTS = [
-  "from-gold-400/25 to-charcoal-800",
-  "from-amber-500/20 to-charcoal-800",
-  "from-yellow-600/20 to-charcoal-800",
-  "from-orange-400/15 to-charcoal-800",
-  "from-gold-300/20 to-charcoal-800",
-];
-
-/**
- * Full properties catalogue with search + segment / deal / zone filters.
- */
 export default function PropertiesExplorer() {
   const searchParams = useSearchParams();
   const zoneFromUrl = searchParams.get("zone");
   const validZone =
     zoneFromUrl && ZONES.some((z) => z.id === zoneFromUrl) ? zoneFromUrl : null;
 
+  const { properties, loading } = usePropertyListings();
   const [query, setQuery] = useState("");
   const [zoneId, setZoneId] = useState<string | null>(validZone);
   const [segment, setSegment] = useState<SegmentFilter>("all");
@@ -38,7 +25,7 @@ export default function PropertiesExplorer() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BUILDINGS.filter((b) => {
+    return properties.filter((b) => {
       if (zoneId && b.zoneId !== zoneId) return false;
       if (segment !== "all" && b.segment !== segment) return false;
       if (deal !== "all" && !b.deals.includes(deal)) return false;
@@ -50,7 +37,7 @@ export default function PropertiesExplorer() {
         (b.road?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [query, zoneId, segment, deal]);
+  }, [properties, query, zoneId, segment, deal]);
 
   const grouped = useMemo(() => {
     const order = zoneId
@@ -61,6 +48,10 @@ export default function PropertiesExplorer() {
       buildings: filtered.filter((b) => b.zoneId === z.id),
     }));
   }, [filtered, zoneId]);
+
+  if (loading) {
+    return <p className="py-12 text-center text-ivory/50">Loading properties…</p>;
+  }
 
   return (
     <div>
@@ -123,9 +114,8 @@ export default function PropertiesExplorer() {
       <p className="mb-6 text-base text-ivory/65">
         Showing{" "}
         <span className="font-bold text-ivory">{filtered.length}</span> of{" "}
-        <span className="font-bold text-ivory">{BUILDINGS.length}</span>{" "}
-        commercial buildings · Residential rent / sale available on request
-        across Pune
+        <span className="font-bold text-ivory">{properties.length}</span>{" "}
+        properties · Residential rent / sale available on request across Pune
       </p>
 
       {segment === "residential" && filtered.length === 0 && (
@@ -134,7 +124,6 @@ export default function PropertiesExplorer() {
             Residential rent & sale — all over Pune
           </h3>
           <p className="mx-auto mt-3 max-w-lg text-base text-ivory/60">
-            We advise on flats and homes across Pune for NRI and local clients.
             Tell Sanjay your budget, area and rent-or-buy preference for clear
             insights and options.
           </p>
@@ -168,11 +157,12 @@ export default function PropertiesExplorer() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout">
                 {buildings.map((b, i) => (
-                  <PropertyRow
+                  <PropertyListingCard
                     key={b.id}
-                    building={b}
+                    property={b}
                     zoneName={zone.name}
-                    accent={ZONE_ACCENTS[(gi + i) % ZONE_ACCENTS.length]}
+                    accentIndex={gi + i}
+                    layout={b.imageUrl ? "card" : "row"}
                   />
                 ))}
               </AnimatePresence>
@@ -194,51 +184,6 @@ export default function PropertiesExplorer() {
         </p>
       )}
     </div>
-  );
-}
-
-function PropertyRow({
-  building,
-  zoneName,
-  accent,
-}: {
-  building: Building;
-  zoneName: string;
-  accent: string;
-}) {
-  const href = whatsappHref(buildingWhatsAppMessage(building.name, zoneName));
-
-  return (
-    <motion.a
-      layout
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      className="group flex items-stretch overflow-hidden rounded-2xl border border-gold-400/10 bg-charcoal-800/90 transition-colors hover:border-gold-400/40"
-    >
-      <div
-        className={`flex w-20 shrink-0 items-center justify-center bg-gradient-to-b ${accent}`}
-      >
-        <span className="font-serif text-xl font-bold tracking-wide text-gold-200">
-          {buildingInitials(building.name)}
-        </span>
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-4">
-        <h3 className="font-serif text-xl font-bold leading-snug tracking-tight text-ivory group-hover:text-gold-200 sm:text-[1.35rem]">
-          {building.name}
-        </h3>
-        <p className="mt-1 text-sm text-ivory/55 sm:text-base">
-          {building.road ? `${building.road} · ` : ""}
-          {zoneName} · Commercial
-        </p>
-        <p className="mt-2 text-sm font-bold text-gold-300">
-          Contact for clear insights →
-        </p>
-      </div>
-    </motion.a>
   );
 }
 

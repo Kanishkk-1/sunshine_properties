@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PropertiesExplorer from "@/components/PropertiesExplorer";
-import { BUILDINGS } from "@/lib/buildings";
 import { FIRM } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -43,8 +42,7 @@ export default function PropertiesPage() {
               <span className="text-gold-gradient"> property in Pune</span>
             </h1>
             <p className="mt-4 text-lg text-ivory/70">
-              {BUILDINGS.length}+ commercial buildings on our working list —
-              plus residential rent &amp; sale support all over Pune.{" "}
+              Browse commercial buildings and residential options across Pune.{" "}
               {FIRM.name} specialises in{" "}
               <strong className="font-bold text-ivory">NRI clients</strong>,
               corporate office leasing &amp; sales, and homes for rent or sale.

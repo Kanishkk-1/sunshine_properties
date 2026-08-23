@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { motion } from "framer-motion";
-import { BUILDINGS, buildingInitials, type Building } from "@/lib/buildings";
 import { ZONES, getZone } from "@/lib/zones";
-import { buildingWhatsAppMessage, whatsappHref } from "@/lib/contact";
 import Reveal from "./Reveal";
+import { usePropertyListings } from "@/hooks/usePropertyListings";
+import PropertyListingCard from "./PropertyListingCard";
 
 interface Props {
   activeZone: string | null;
@@ -15,20 +14,14 @@ interface Props {
 
 const PREVIEW_LIMIT = 6;
 
-const ZONE_ACCENTS = [
-  "from-gold-400/25 to-charcoal-800",
-  "from-amber-500/20 to-charcoal-800",
-  "from-yellow-600/20 to-charcoal-800",
-  "from-orange-400/15 to-charcoal-800",
-  "from-gold-300/20 to-charcoal-800",
-];
-
 /** Home portfolio teaser — limited cards + See more → /properties */
 export default function BuildingsDirectory({ activeZone, onZoneChange }: Props) {
+  const { properties, loading } = usePropertyListings();
+
   const inZone = useMemo(() => {
-    if (!activeZone) return BUILDINGS;
-    return BUILDINGS.filter((b) => b.zoneId === activeZone);
-  }, [activeZone]);
+    if (!activeZone) return properties;
+    return properties.filter((b) => b.zoneId === activeZone);
+  }, [activeZone, properties]);
 
   const preview = inZone.slice(0, PREVIEW_LIMIT);
   const total = inZone.length;
@@ -77,41 +70,37 @@ export default function BuildingsDirectory({ activeZone, onZoneChange }: Props) 
 
         {activeZoneName && (
           <p className="mb-5 text-base text-ivory/55">
-            Showing a preview of{" "}
+            Preview of{" "}
             <span className="font-bold text-gold-200">{activeZoneName}</span>
             {" · "}
-            {total} building{total === 1 ? "" : "s"} in this hub
+            {total} building{total === 1 ? "" : "s"}
           </p>
         )}
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {preview.map((b, i) => {
-            const zone = getZone(b.zoneId);
-            return (
-              <BuildingCard
-                key={b.id}
-                building={b}
-                zoneName={zone?.name ?? ""}
-                accent={ZONE_ACCENTS[i % ZONE_ACCENTS.length]}
-              />
-            );
-          })}
-        </div>
-
-        {preview.length === 0 && (
-          <p className="py-12 text-center text-ivory/50">
-            No buildings in this hub yet.{" "}
-            <Link href="/contact" className="font-semibold text-gold-300">
-              Contact us
-            </Link>
-          </p>
+        {loading ? (
+          <p className="py-12 text-center text-ivory/50">Loading properties…</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {preview.map((b, i) => {
+              const zone = getZone(b.zoneId);
+              return (
+                <PropertyListingCard
+                  key={b.id}
+                  property={b}
+                  zoneName={zone?.name ?? ""}
+                  accentIndex={i}
+                  layout={b.imageUrl ? "card" : "row"}
+                />
+              );
+            })}
+          </div>
         )}
 
         <Reveal className="mt-12 flex flex-col items-center gap-4 text-center">
           <p className="text-base text-ivory/55">
             {remaining > 0
-              ? `${remaining} more building${remaining === 1 ? "" : "s"} on the full properties page`
-              : `${BUILDINGS.length}+ buildings with filters for rent, buy, commercial & residential`}
+              ? `${remaining} more on the properties page`
+              : `Browse all ${properties.length} properties with filters`}
           </p>
           <Link
             href={seeMoreHref}
@@ -123,51 +112,6 @@ export default function BuildingsDirectory({ activeZone, onZoneChange }: Props) 
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function BuildingCard({
-  building,
-  zoneName,
-  accent,
-}: {
-  building: Building;
-  zoneName: string;
-  accent: string;
-}) {
-  const href = whatsappHref(buildingWhatsAppMessage(building.name, zoneName));
-
-  return (
-    <motion.a
-      layout
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      data-cursor="link"
-      className="group flex items-stretch overflow-hidden rounded-2xl border border-gold-400/10 bg-charcoal-800/80 transition-colors hover:border-gold-400/35 hover:bg-charcoal-800"
-    >
-      <div
-        className={`flex w-[4.5rem] shrink-0 items-center justify-center bg-gradient-to-b ${accent}`}
-      >
-        <span className="font-serif text-lg font-bold text-gold-200">
-          {buildingInitials(building.name)}
-        </span>
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-3.5">
-        <h4 className="truncate font-serif text-xl font-bold tracking-tight text-ivory group-hover:text-gold-200 sm:text-[1.35rem]">
-          {building.name}
-        </h4>
-        <p className="mt-0.5 truncate text-sm text-ivory/55 sm:text-base">
-          {building.road ? `${building.road} · ` : ""}
-          {zoneName}
-        </p>
-        <p className="mt-2 text-sm font-bold text-gold-300">
-          Contact for clear insights →
-        </p>
-      </div>
-    </motion.a>
   );
 }
 
@@ -189,11 +133,7 @@ function FilterChip({
       }`}
     >
       {active && (
-        <motion.span
-          layoutId="building-zone-chip"
-          className="absolute inset-0 -z-10 rounded-full bg-gold-sheen"
-          transition={{ type: "spring", stiffness: 400, damping: 32 }}
-        />
+        <span className="absolute inset-0 -z-10 rounded-full bg-gold-sheen" />
       )}
       <span
         className={`absolute inset-0 -z-20 rounded-full border ${
