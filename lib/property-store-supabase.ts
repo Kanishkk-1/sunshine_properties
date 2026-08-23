@@ -49,7 +49,7 @@ function listingToRow(p: PropertyListing): PropertyRow {
     segment: p.segment,
     deals: p.deals,
     description: p.description ?? "",
-    image_url: p.imageUrl ?? null,
+    image_url: p.imageUrl || null,
     visible: p.visible,
     created_at: p.createdAt,
     updated_at: p.updatedAt,

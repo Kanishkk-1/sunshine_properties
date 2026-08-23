@@ -178,7 +178,7 @@ export default function PropertyEditorForm({
             {form.imageUrl && (
               <button
                 type="button"
-                onClick={() => set("imageUrl", undefined)}
+                onClick={() => set("imageUrl", "")}
                 className="text-sm text-red-400/80 hover:text-red-400"
               >
                 Remove photo
