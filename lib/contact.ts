@@ -26,7 +26,7 @@ export const FIRM = {
 /** Social profiles. Leave a value empty to hide that icon everywhere. */
 export const SOCIAL = {
   instagram: "https://www.instagram.com/sunshinepropertiespune",
-  facebook: "",
+  facebook: "https://www.facebook.com/share/18oNijPHxb/",
 } as const;
 
 export function whatsappHref(message: string): string {
