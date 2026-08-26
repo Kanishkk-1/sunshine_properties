@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TenantMarquee from "@/components/TenantMarquee";
+import ServicesStrip from "@/components/ServicesStrip";
 import MapSection from "@/components/MapSection";
 import CinematicJourney from "@/components/CinematicJourney";
 import BuildingsDirectory from "@/components/BuildingsDirectory";
@@ -32,6 +33,7 @@ export default function Home() {
       <main>
         <Hero />
         <TenantMarquee />
+        <ServicesStrip />
         <MapSection onZoneSelect={handleZoneSelect} />
         <CinematicJourney />
         <BuildingsDirectory activeZone={activeZone} onZoneChange={setActiveZone} />

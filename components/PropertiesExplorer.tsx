@@ -17,11 +17,21 @@ export default function PropertiesExplorer() {
   const validZone =
     zoneFromUrl && ZONES.some((z) => z.id === zoneFromUrl) ? zoneFromUrl : null;
 
+  const dealFromUrl = searchParams.get("deal");
+  const initialDeal: DealFilter =
+    dealFromUrl === "lease" || dealFromUrl === "sale" ? dealFromUrl : "all";
+
+  const segmentFromUrl = searchParams.get("segment");
+  const initialSegment: SegmentFilter =
+    segmentFromUrl === "commercial" || segmentFromUrl === "residential"
+      ? segmentFromUrl
+      : "all";
+
   const { properties, loading } = usePropertyListings();
   const [query, setQuery] = useState("");
   const [zoneId, setZoneId] = useState<string | null>(validZone);
-  const [segment, setSegment] = useState<SegmentFilter>("all");
-  const [deal, setDeal] = useState<DealFilter>("all");
+  const [segment, setSegment] = useState<SegmentFilter>(initialSegment);
+  const [deal, setDeal] = useState<DealFilter>(initialDeal);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

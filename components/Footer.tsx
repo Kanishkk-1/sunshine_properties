@@ -41,7 +41,34 @@ export default function Footer() {
               <SocialLinks className="mt-6" />
             </div>
 
-            <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm">
+            <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm sm:grid-cols-3">
+              <div className="flex flex-col gap-3">
+                <span className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold-300/70">
+                  Services
+                </span>
+                <a
+                  href={whatsappHref(
+                    "Hi Sanjay, I'm interested in *new bookings / new project launches* in Pune. Please share current options."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ivory/60 hover:text-ivory"
+                >
+                  New Booking
+                </a>
+                <Link href="/properties?deal=lease" className="text-ivory/60 hover:text-ivory">
+                  Rental
+                </Link>
+                <Link href="/properties?deal=sale" className="text-ivory/60 hover:text-ivory">
+                  Resale
+                </Link>
+                <Link href="/properties" className="text-ivory/60 hover:text-ivory">
+                  Buy · Sell · Lease
+                </Link>
+                <Link href="/#nri" className="text-gold-300/80 hover:text-gold-200">
+                  NRI Desk
+                </Link>
+              </div>
               <div className="flex flex-col gap-3">
                 <span className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold-300/70">
                   Explore
