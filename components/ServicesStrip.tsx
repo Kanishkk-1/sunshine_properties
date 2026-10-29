@@ -66,7 +66,7 @@ export default function ServicesStrip() {
               (t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-gold-400/25 px-4 py-1.5 text-sm font-semibold text-ivory/70"
+                  className="rounded-full border border-gold-400/25 px-4 py-1.5 text-sm font-semibold uppercase text-ivory/70"
                 >
                   {t}
                 </span>
