@@ -2,8 +2,10 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ZONES } from "@/lib/zones";
+import { ZONES, isKnownZone, slugifyZone, titleCaseSlug } from "@/lib/zones";
 import type { PropertyListing, PropertyDeal, PropertySegment } from "@/lib/property-types";
+
+const NEW_AREA = "__new_area__";
 
 interface Props {
   property: PropertyListing;
@@ -26,6 +28,29 @@ export default function PropertyEditorForm({
   const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // When a property's area isn't one of the curated hubs, treat it as a
+  // custom area so the admin can keep editing / renaming it.
+  const startedCustom = !!property.zoneId && !isKnownZone(property.zoneId);
+  const [addingArea, setAddingArea] = useState(startedCustom);
+  const [newAreaName, setNewAreaName] = useState(
+    startedCustom ? titleCaseSlug(property.zoneId) : ""
+  );
+
+  const onZoneSelect = (value: string) => {
+    if (value === NEW_AREA) {
+      setAddingArea(true);
+      set("zoneId", newAreaName ? slugifyZone(newAreaName) : "");
+    } else {
+      setAddingArea(false);
+      set("zoneId", value);
+    }
+  };
+
+  const onNewAreaChange = (value: string) => {
+    setNewAreaName(value);
+    set("zoneId", slugifyZone(value));
+  };
 
   const set = <K extends keyof PropertyListing>(key: K, val: PropertyListing[K]) =>
     setForm((f) => ({ ...f, [key]: val }));
@@ -62,6 +87,10 @@ export default function PropertyEditorForm({
       setMsg("Please enter a property name.");
       return;
     }
+    if (addingArea && !newAreaName.trim()) {
+      setMsg("Please type the new area name.");
+      return;
+    }
     await onSave(form);
     if (!isNew) setMsg("Saved ✓");
   };
@@ -79,8 +108,8 @@ export default function PropertyEditorForm({
         </Field>
         <Field label="Area / hub *">
           <select
-            value={form.zoneId}
-            onChange={(e) => set("zoneId", e.target.value)}
+            value={addingArea ? NEW_AREA : form.zoneId}
+            onChange={(e) => onZoneSelect(e.target.value)}
             className={inputCls}
           >
             {ZONES.map((z) => (
@@ -88,7 +117,23 @@ export default function PropertyEditorForm({
                 {z.name}
               </option>
             ))}
+            <option value={NEW_AREA}>+ Add a new area…</option>
           </select>
+          {addingArea && (
+            <div className="mt-2">
+              <input
+                value={newAreaName}
+                onChange={(e) => onNewAreaChange(e.target.value)}
+                className={inputCls}
+                placeholder="e.g. Baner, Wakad, Hinjewadi Phase 1"
+                autoFocus
+              />
+              <p className="mt-1 text-xs text-gold-300/80">
+                New area — it will appear as its own hub on the website
+                {newAreaName.trim() ? ` (“${newAreaName.trim()}”).` : "."}
+              </p>
+            </div>
+          )}
         </Field>
         <Field label="Road / landmark (optional)">
           <input

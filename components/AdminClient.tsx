@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import AdminLogin from "./admin/AdminLogin";
 import PropertyEditorForm from "./admin/PropertyEditorForm";
-import { ZONES, getZone } from "@/lib/zones";
+import { orderedZonesFor, zoneLabel } from "@/lib/zones";
 import type { PropertyListing } from "@/lib/property-types";
 
 const EMPTY_NEW: Omit<PropertyListing, "id" | "createdAt" | "updatedAt"> = {
@@ -67,7 +67,7 @@ export default function AdminClient() {
     return properties.filter((p) => {
       if (zoneFilter && p.zoneId !== zoneFilter) return false;
       if (!q) return true;
-      const zone = getZone(p.zoneId)?.name ?? "";
+      const zone = zoneLabel(p.zoneId);
       return (
         p.name.toLowerCase().includes(q) ||
         zone.toLowerCase().includes(q) ||
@@ -75,6 +75,11 @@ export default function AdminClient() {
       );
     });
   }, [properties, search, zoneFilter]);
+
+  const hubs = useMemo(
+    () => orderedZonesFor(properties.map((p) => p.zoneId)),
+    [properties]
+  );
 
   const saveProperty = async (p: PropertyListing) => {
     setSaving(true);
@@ -295,7 +300,7 @@ export default function AdminClient() {
             onClick={() => setZoneFilter(null)}
             label="All areas"
           />
-          {ZONES.map((z) => (
+          {hubs.map((z) => (
             <FilterChip
               key={z.id}
               active={zoneFilter === z.id}
@@ -308,7 +313,6 @@ export default function AdminClient() {
         {/* List */}
         <div className="space-y-3">
           {filtered.map((p) => {
-            const zone = getZone(p.zoneId);
             const open = expanded === p.id;
             return (
               <div
@@ -341,7 +345,7 @@ export default function AdminClient() {
                       )}
                     </div>
                     <p className="mt-0.5 text-sm text-ivory/45">
-                      {zone?.name}
+                      {zoneLabel(p.zoneId)}
                       {p.road ? ` · ${p.road}` : ""} · {p.segment}
                     </p>
                   </div>

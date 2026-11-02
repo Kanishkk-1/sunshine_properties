@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { buildingInitials } from "@/lib/buildings";
 import { buildingWhatsAppMessage, whatsappHref } from "@/lib/contact";
+import { isFresh, listedLabel } from "@/lib/freshness";
 import type { PropertyListing } from "@/lib/property-types";
 
 const ZONE_ACCENTS = [
@@ -34,6 +35,7 @@ export default function PropertyListingCard({
   const accent = ZONE_ACCENTS[accentIndex % ZONE_ACCENTS.length];
   const segmentLabel =
     property.segment === "commercial" ? "Commercial" : "Residential";
+  const fresh = isFresh(property.createdAt);
 
   if (layout === "card" && property.imageUrl) {
     return (
@@ -55,11 +57,13 @@ export default function PropertyListingCard({
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 via-transparent to-transparent" />
+          {fresh && <NewBadge className="absolute left-3 top-3" />}
         </div>
         <CardBody
           property={property}
           zoneName={zoneName}
           segmentLabel={segmentLabel}
+          fresh={fresh}
         />
       </motion.a>
     );
@@ -84,20 +88,23 @@ export default function PropertyListingCard({
             sizes="112px"
             className="object-cover"
           />
+          {fresh && <NewBadge className="absolute left-1.5 top-1.5" compact />}
         </div>
       ) : (
         <div
-          className={`flex w-20 shrink-0 items-center justify-center bg-gradient-to-b sm:w-24 ${accent}`}
+          className={`relative flex w-20 shrink-0 items-center justify-center bg-gradient-to-b sm:w-24 ${accent}`}
         >
           <span className="font-serif text-xl font-bold tracking-wide text-gold-200">
             {buildingInitials(property.name)}
           </span>
+          {fresh && <NewBadge className="absolute left-1.5 top-1.5" compact />}
         </div>
       )}
       <CardBody
         property={property}
         zoneName={zoneName}
         segmentLabel={segmentLabel}
+        fresh={fresh}
       />
     </motion.a>
   );
@@ -107,11 +114,14 @@ function CardBody({
   property,
   zoneName,
   segmentLabel,
+  fresh,
 }: {
   property: PropertyListing;
   zoneName: string;
   segmentLabel: string;
+  fresh: boolean;
 }) {
+  const listed = fresh ? listedLabel(property.createdAt) : "";
   return (
     <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-4">
       <h3 className="font-serif text-xl font-bold leading-snug tracking-tight text-ivory group-hover:text-gold-200 sm:text-[1.35rem]">
@@ -126,9 +136,38 @@ function CardBody({
           {property.description}
         </p>
       ) : null}
-      <p className="mt-2 text-sm font-bold text-gold-300">
-        Contact for clear insights →
-      </p>
+      <div className="mt-2 flex items-center gap-2">
+        <p className="text-sm font-bold text-gold-300">
+          Contact for clear insights →
+        </p>
+        {listed && (
+          <span className="text-xs font-semibold text-emerald-300/80">
+            · {listed}
+          </span>
+        )}
+      </div>
     </div>
+  );
+}
+
+/** Small "NEW" badge for recently listed properties. */
+function NewBadge({
+  className = "",
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
+  return (
+    <span
+      className={`z-10 inline-flex items-center gap-1 rounded-full bg-emerald-500 font-bold uppercase tracking-wider text-white shadow-md shadow-emerald-900/40 ${
+        compact ? "px-1.5 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
+      } ${className}`}
+    >
+      {!compact && (
+        <span className="h-1.5 w-1.5 rounded-full bg-white/90" />
+      )}
+      New
+    </span>
   );
 }

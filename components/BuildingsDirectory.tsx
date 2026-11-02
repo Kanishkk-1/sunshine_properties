@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { ZONES, getZone } from "@/lib/zones";
+import { orderedZonesFor, zoneLabel } from "@/lib/zones";
+import { byNewest } from "@/lib/freshness";
 import Reveal from "./Reveal";
 import { usePropertyListings } from "@/hooks/usePropertyListings";
 import PropertyListingCard from "./PropertyListingCard";
@@ -18,15 +19,23 @@ const PREVIEW_LIMIT = 6;
 export default function BuildingsDirectory({ activeZone, onZoneChange }: Props) {
   const { properties, loading } = usePropertyListings();
 
+  const hubs = useMemo(
+    () => orderedZonesFor(properties.map((p) => p.zoneId)),
+    [properties]
+  );
+
   const inZone = useMemo(() => {
-    if (!activeZone) return properties;
-    return properties.filter((b) => b.zoneId === activeZone);
+    const base = activeZone
+      ? properties.filter((b) => b.zoneId === activeZone)
+      : properties;
+    // Surface the freshest additions first so daily posts show on the home teaser.
+    return [...base].sort(byNewest);
   }, [activeZone, properties]);
 
   const preview = inZone.slice(0, PREVIEW_LIMIT);
   const total = inZone.length;
   const remaining = Math.max(0, total - preview.length);
-  const activeZoneName = activeZone ? getZone(activeZone)?.name : null;
+  const activeZoneName = activeZone ? zoneLabel(activeZone) : null;
 
   const seeMoreHref = activeZone
     ? `/properties?zone=${activeZone}`
@@ -58,7 +67,7 @@ export default function BuildingsDirectory({ activeZone, onZoneChange }: Props) 
             active={!activeZone}
             onClick={() => onZoneChange(null)}
           />
-          {ZONES.map((z) => (
+          {hubs.map((z) => (
             <FilterChip
               key={z.id}
               label={z.shortName ?? z.name}
@@ -81,18 +90,15 @@ export default function BuildingsDirectory({ activeZone, onZoneChange }: Props) 
           <p className="py-12 text-center text-ivory/50">Loading properties…</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {preview.map((b, i) => {
-              const zone = getZone(b.zoneId);
-              return (
-                <PropertyListingCard
-                  key={b.id}
-                  property={b}
-                  zoneName={zone?.name ?? ""}
-                  accentIndex={i}
-                  layout={b.imageUrl ? "card" : "row"}
-                />
-              );
-            })}
+            {preview.map((b, i) => (
+              <PropertyListingCard
+                key={b.id}
+                property={b}
+                zoneName={zoneLabel(b.zoneId)}
+                accentIndex={i}
+                layout={b.imageUrl ? "card" : "row"}
+              />
+            ))}
           </div>
         )}
 

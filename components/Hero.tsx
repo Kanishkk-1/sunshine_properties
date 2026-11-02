@@ -102,6 +102,14 @@ export default function Hero() {
         >
           <Magnetic
             as="a"
+            href="/properties"
+            cursor="link"
+            className="rounded-full bg-emerald-sheen px-10 py-4 text-base font-bold text-white shadow-xl shadow-emerald-500/30 ring-1 ring-emerald-300/40"
+          >
+            Browse all properties →
+          </Magnetic>
+          <Magnetic
+            as="a"
             href="#map"
             cursor="link"
             className="rounded-full bg-gold-sheen px-8 py-4 text-sm font-bold text-charcoal-950 shadow-xl shadow-gold-500/25"

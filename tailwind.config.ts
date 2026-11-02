@@ -37,6 +37,8 @@ const config: Config = {
       backgroundImage: {
         "gold-sheen":
           "linear-gradient(120deg, #e3c25f 0%, #d4af37 40%, #f5e9c6 55%, #d4af37 70%, #a67c22 100%)",
+        "emerald-sheen":
+          "linear-gradient(120deg, #10b981 0%, #059669 42%, #34d399 58%, #059669 74%, #047857 100%)",
         "radial-glow":
           "radial-gradient(circle at 50% 0%, rgba(212,175,55,0.16), transparent 60%)",
       },

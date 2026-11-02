@@ -3,20 +3,19 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
-import { ZONES, getZone } from "@/lib/zones";
+import { orderedZonesFor, zoneLabel } from "@/lib/zones";
 import { whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact";
+import { isFresh, byNewest, freshCount } from "@/lib/freshness";
 import { usePropertyListings } from "@/hooks/usePropertyListings";
 import PropertyListingCard from "@/components/PropertyListingCard";
+
+const JUST_LISTED_LIMIT = 6;
 
 type SegmentFilter = "all" | "commercial" | "residential";
 type DealFilter = "all" | "lease" | "sale";
 
 export default function PropertiesExplorer() {
   const searchParams = useSearchParams();
-  const zoneFromUrl = searchParams.get("zone");
-  const validZone =
-    zoneFromUrl && ZONES.some((z) => z.id === zoneFromUrl) ? zoneFromUrl : null;
-
   const dealFromUrl = searchParams.get("deal");
   const initialDeal: DealFilter =
     dealFromUrl === "lease" || dealFromUrl === "sale" ? dealFromUrl : "all";
@@ -29,9 +28,17 @@ export default function PropertiesExplorer() {
 
   const { properties, loading } = usePropertyListings();
   const [query, setQuery] = useState("");
-  const [zoneId, setZoneId] = useState<string | null>(validZone);
+  const [zoneId, setZoneId] = useState<string | null>(
+    searchParams.get("zone") || null
+  );
   const [segment, setSegment] = useState<SegmentFilter>(initialSegment);
   const [deal, setDeal] = useState<DealFilter>(initialDeal);
+
+  // All hubs that actually have listings (curated + any custom areas added via admin).
+  const hubs = useMemo(
+    () => orderedZonesFor(properties.map((p) => p.zoneId)),
+    [properties]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -40,7 +47,7 @@ export default function PropertiesExplorer() {
       if (segment !== "all" && b.segment !== segment) return false;
       if (deal !== "all" && !b.deals.includes(deal)) return false;
       if (!q) return true;
-      const zone = getZone(b.zoneId)?.name ?? "";
+      const zone = zoneLabel(b.zoneId);
       return (
         b.name.toLowerCase().includes(q) ||
         zone.toLowerCase().includes(q) ||
@@ -50,14 +57,27 @@ export default function PropertiesExplorer() {
   }, [properties, query, zoneId, segment, deal]);
 
   const grouped = useMemo(() => {
-    const order = zoneId
-      ? ZONES.filter((z) => z.id === zoneId)
-      : ZONES.filter((z) => filtered.some((b) => b.zoneId === z.id));
+    const zones = orderedZonesFor(filtered.map((b) => b.zoneId));
+    const order = zoneId ? zones.filter((z) => z.id === zoneId) : zones;
     return order.map((z) => ({
       zone: z,
-      buildings: filtered.filter((b) => b.zoneId === z.id),
+      buildings: filtered
+        .filter((b) => b.zoneId === z.id)
+        .sort(byNewest),
     }));
   }, [filtered, zoneId]);
+
+  // "Just listed" strip — newest additions, only on the unfiltered default view.
+  const isDefaultView =
+    !query.trim() && !zoneId && segment === "all" && deal === "all";
+  const justListed = useMemo(() => {
+    if (!isDefaultView) return [];
+    return properties
+      .filter((p) => isFresh(p.createdAt))
+      .sort(byNewest)
+      .slice(0, JUST_LISTED_LIMIT);
+  }, [properties, isDefaultView]);
+  const freshTotal = useMemo(() => freshCount(properties), [properties]);
 
   if (loading) {
     return <p className="py-12 text-center text-ivory/50">Loading properties…</p>;
@@ -109,7 +129,7 @@ export default function PropertiesExplorer() {
           <Pill active={!zoneId} onClick={() => setZoneId(null)}>
             All hubs
           </Pill>
-          {ZONES.map((z) => (
+          {hubs.map((z) => (
             <Pill
               key={z.id}
               active={zoneId === z.id}
@@ -127,6 +147,36 @@ export default function PropertiesExplorer() {
         <span className="font-bold text-ivory">{properties.length}</span>{" "}
         properties · Residential rent / sale available on request across Pune
       </p>
+
+      {justListed.length > 0 && (
+        <div className="mb-12 rounded-3xl border border-emerald-400/25 bg-emerald-500/[0.06] p-5 sm:p-6">
+          <div className="mb-4 flex items-end justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              <h2 className="font-serif text-2xl font-bold text-ivory sm:text-3xl">
+                Just listed
+              </h2>
+            </div>
+            <span className="shrink-0 text-sm font-bold uppercase tracking-widest text-emerald-300/90">
+              {freshTotal} new recently
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {justListed.map((b, i) => (
+              <PropertyListingCard
+                key={`fresh-${b.id}`}
+                property={b}
+                zoneName={zoneLabel(b.zoneId)}
+                accentIndex={i}
+                layout={b.imageUrl ? "card" : "row"}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {segment === "residential" && filtered.length === 0 && (
         <div className="mb-10 rounded-3xl border border-gold-400/20 bg-charcoal-900 p-8 text-center">
